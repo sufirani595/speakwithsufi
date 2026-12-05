@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeakWithSufi — Speak English Without Fear</title>
+<meta name="description" content="Live online Spoken English, Interview preparation, Public Speaking and Confidence coaching with Sufi. 1-on-1 and small batches. Hindi + English medium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F4C5C;--ink2:#155E6E;--ink3:#0A3540;--amber:#FF7A59;--acc-t:#FF9B80;--on-acc:#0B2E36;--bg:#F7F5F0;--line:#E2E0D8;--muted:#4B5B60;--body:#2F3E43;--soft:#E3F1EF;--lav:#B9DCD6;--lav2:#DCEFEC}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.1}
+p{margin:0}
+a{color:var(--ink)}a:hover{color:#0A6B7D}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.dark{background:var(--ink);color:#fff}
+.white{background:#fff}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:1.5px;color:#B4442A;text-transform:uppercase}
+.dark .eyebrow{color:var(--acc-t)}
+.h2{font-size:clamp(32px,4.4vw,46px);font-weight:700}
+.lead{font-size:18px;color:var(--muted);margin-top:12px;max-width:680px}
+.dark .lead{color:var(--lav2)}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.grid{display:grid;gap:20px;margin-top:44px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:21px}
+.card p{color:var(--muted)}
+.card.inv{background:var(--ink);border-color:var(--ink);color:#fff}.card.inv p{color:var(--lav2)}
+.tag{align-self:flex-start;display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.card.inv .tag{background:var(--amber);color:var(--on-acc)}
+.more{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;text-decoration:none}
+.card.inv .more{color:var(--acc-t)}
+.prog{transition:transform .2s,box-shadow .2s}.prog:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,76,92,.28)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-amber{background:var(--amber);color:var(--on-acc)}.btn-amber:hover{color:var(--on-acc)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{color:#fff}
+.btn-line{border:1.5px solid currentColor;background:transparent;color:inherit}
+.dark .btn-line{color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.ph{background:var(--soft);border:2px dashed #8CC5BD;border-radius:24px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink);font-size:15px;padding:24px}
+.dark .ph{background:var(--ink2);border-color:#5FA3AD;color:var(--lav)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:1px solid var(--ink2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;color:#fff;text-decoration:none}
+.logo span{color:var(--acc-t)}.logo:hover{color:#fff}
+.links{display:flex;gap:26px;align-items:center}
+.links a{color:var(--lav2);text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover,.links a.on{color:var(--acc-t)}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+@media(max-width:1120px){
+ .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:16px 24px 24px;gap:18px;border-bottom:1px solid var(--ink2)}
+ .links.open{display:flex}
+ .burger{display:inline-flex;align-items:center;justify-content:center}
+ .nav .btn-amber.top{display:none}
+}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero-in{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,74px);font-weight:800;letter-spacing:-1.5px;line-height:1.02}
+.pill{display:inline-block;padding:6px 14px;border:1px solid #5FA3AD;border-radius:999px;font-size:14px;color:var(--lav)}
+.hin{margin-top:18px;font-size:22px;color:var(--acc-t);font-weight:600}
+.aud{flex:1 1 420px;min-width:0;background:var(--ink2);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:10px 16px;border-radius:999px;font:500 15px Inter,sans-serif;cursor:pointer;border:1.5px solid #5FA3AD;background:transparent;color:var(--lav2)}
+.chip.on{background:var(--amber);border-color:var(--amber);color:var(--on-acc)}
+.aud-card{background:#fff;color:var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.aud-card h3{font-size:24px;line-height:1.2}
+.strip{background:var(--amber);color:var(--on-acc);padding:22px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-weight:600;text-align:center}
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:36px}
+.stat b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:32px}
+.stat span{font-size:14px;color:var(--lav)}
+.step-n{width:52px;height:52px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--on-acc)}
+.page-hero{padding:64px 0 80px}
+.page-hero h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;letter-spacing:-1px;line-height:1.04;margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;flex:1 1 320px;min-width:0}
+.fact{background:var(--ink2);border-radius:18px;padding:18px}
+.fact span{font-size:14px;color:var(--lav)}.fact b{display:block;font-size:18px;font-weight:600}
+.mods{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
+.mod-list{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.mod{text-align:left;min-height:56px;padding:16px 20px;border-radius:16px;font:600 16px Inter,sans-serif;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.mod.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.mod-panel{flex:1 1 480px;min-width:0;background:var(--ink);color:#fff;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:14px;align-self:flex-start}
+.mod-panel h3{font-size:30px}
+.price{font:700 36px 'Bricolage Grotesque',sans-serif}
+.price small{font:500 16px Inter,sans-serif;color:var(--muted)}
+ul.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;color:var(--body)}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li:before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--amber)}
+ul.ticks li:after{content:"";position:absolute;left:6px;top:8px;width:5px;height:8px;border:solid var(--on-acc);border-width:0 2px 2px 0;transform:rotate(45deg)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}
+th,td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+th{background:var(--ink);color:#fff;font-weight:600}
+.tbl{overflow-x:auto;margin-top:36px;border:1px solid var(--line);border-radius:18px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+summary{font-weight:600;font-size:18px;cursor:pointer}
+details p{margin-top:10px;color:var(--muted)}
+form.book{background:#fff;color:var(--ink);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;flex:1 1 440px;min-width:0}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{padding:14px;border:1px solid #CBD5E1;border-radius:12px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #0A6B7D;border-color:#0A6B7D}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;min-height:48px;border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+blockquote{margin:0;font-size:17px;color:var(--body)}
+figure{margin:0}
+footer{background:var(--ink3);color:var(--lav);padding:56px 0 32px;font-size:14px}
+footer a{color:var(--lav);text-decoration:none}footer a:hover{color:var(--acc-t)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+.fgrid h4{color:#fff;font-size:15px;margin:0 0 12px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.crumb{font-size:15px;color:var(--lav2);text-decoration:none}
+.crumb:hover{color:var(--acc-t)}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a class="logo" href="#/">speakwith<span>sufi</span></a>
+<nav class="links" id="links" aria-label="Main">
+<a href="#/" data-r="">Home</a>
+<a href="#/programs" data-r="programs">Programs</a>
+<a href="#/organisations" data-r="organisations">For Organisations</a>
+<a href="#/pricing" data-r="pricing">1-on-1 &amp; Batches</a>
+<a href="#/about" data-r="about">About Sufi</a>
+<a href="#/results" data-r="results">Results</a>
+<a href="#/faq" data-r="faq">FAQ</a>
+<a href="#/contact" data-r="contact">Contact</a>
+</nav>
+<a class="btn btn-amber top" href="#/contact" style="min-height:44px;padding:11px 22px;font-size:15px">Book free demo</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+<div class="wrap">
+<div class="fgrid">
+<div>
+<a class="logo" href="#/" style="font-size:22px">speakwith<span>sufi</span></a>
+<p style="margin-top:12px;max-width:260px">Speak English without fear. Live online coaching by Sufi Rani — 1-on-1 and small batches.</p>
+</div>
+<div><h4>For individuals</h4><ul id="fprog"></ul></div>
+<div><h4>For organisations</h4><ul id="forg"></ul></div>
+<div><h4>Explore</h4><ul>
+<li><a href="#/pricing">1-on-1 &amp; Batches</a></li><li><a href="#/about">About Sufi</a></li><li><a href="#/results">Results</a></li><li><a href="#/faq">FAQ</a></li><li><a href="#/contact">Book free demo</a></li></ul></div>
+<div><h4>Connect</h4><ul>
+<li><a href="https://wa.me/917667735034" target="_blank" rel="noopener">WhatsApp: +91 76677 35034</a></li>
+<li><a href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">Instagram: @eng_coach_sufi</a></li>
+<li><a href="https://www.linkedin.com/in/sufi-rani-1343992b3" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="mailto:hello@speakwithsufi.com">hello@speakwithsufi.com</a></li></ul></div>
+</div>
+<p style="margin-top:40px;border-top:1px solid var(--ink2);padding-top:20px">© 2026 SpeakWithSufi · speakwithsufi.com</p>
+</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/917667735034?text=Hi%20Sufi%2C%20I%20want%20to%20know%20about%20your%20English%20classes" target="_blank" rel="noopener" aria-label="Chat with Sufi on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+
+<script>
+const WA = '917667735034';
+const wa = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+
+const P = [
+{ s:'spoken-english', n:'Spoken English', tag:'Most popular', short:'Beginner to advanced — daily speaking practice, vocabulary and grammar that actually sticks.',
+  h1:'Stop translating.<br>Start speaking.', intro:'A practice-first program that takes you from hesitant to fluent — in Hindi + English medium, with live speaking every single class.',
+  dur:'[X] weeks', who:[['Complete beginners','Start from zero, without embarrassment.'],['Students','Speak confidently in class and college.'],['Homemakers','Learn at your pace in a friendly space.'],['Professionals','Polish everyday English for work.']],
+  mods:[['Foundations & daily sentences','Core sentence patterns you use every day — greetings, requests, opinions and small talk.','Speaking 50 everyday sentences out loud.'],
+  ['Thinking in English','Break the Hindi-to-English translation habit with simple thinking drills.','1-minute "think and speak" exercises.'],
+  ['Vocabulary for real life','Words and phrases for home, office, shopping, travel and phone calls.','Using 10 new phrases in conversation each week.'],
+  ['Grammar that sticks','Tenses, questions and common mistakes — taught through speaking, not boring rules.','Correcting your own sentences live.'],
+  ['Conversations & role-plays','Real situations: interviews, restaurants, calls, meeting new people.','Role-plays with Sufi and other learners.'],
+  ['Fluency sprint','Long speaking turns, storytelling and opinions to build speed and flow.','5-minute talks on everyday topics.']],
+  out:[['Speak without translating','Think and reply directly in English.'],['Use correct everyday grammar','No more common Hindi-English mistakes.'],['Hold a 10-minute conversation','Comfortably, with anyone.'],['Feel relaxed while speaking','Mistakes stop scaring you.']] },
+{ s:'interview-mastery', n:'Interview Mastery', tag:'Job seekers', inv:true, short:'HR rounds, "Tell me about yourself", tricky questions and live mock interviews with feedback.',
+  h1:'Walk in nervous.<br>Walk out hired.', intro:'A practice-first program for freshers, job switchers and govt-exam aspirants — from "Tell me about yourself" to salary talk, with live mock interviews.',
+  dur:'[X] weeks', who:[['Freshers','Campus placements and first-job interviews.'],['Job switchers','Moving to a better role or a bigger company.'],['Govt-exam aspirants','Interview and personality-test rounds.'],['Career restarters','Returning to work after a break.']],
+  mods:[['Confidence & nerves','Why interview fear happens and simple techniques to stay calm — breathing, preparation rituals and positive self-talk.','Speaking on camera for 2 minutes, daily.'],
+  ['Tell me about yourself','Build a powerful 60-second introduction that connects your story to the job.','Recording and refining your intro with Sufi.'],
+  ['HR questions decoded','Strengths, weaknesses, career gaps, "why this company", "why should we hire you" — what interviewers really want to hear.','Answer frameworks for 25+ common questions.'],
+  ['Body language & online setup','Posture, eye contact, voice, dressing, and how to look professional on Zoom and Google Meet.','Live video-call drills.'],
+  ['Group discussion & panel round','How to enter, lead and conclude a GD, and handle panel interviews.','Live mock GD with other learners.'],
+  ['Full mock interviews','Real interview simulations for your target role, with detailed feedback after each one.','Mock interviews until you feel ready.']],
+  out:[['Introduce yourself powerfully','A crisp, memorable answer to "Tell me about yourself".'],['Stay calm under pressure','Control nervousness before and during the interview.'],['Answer any HR question','Strengths, weaknesses, gaps, "why should we hire you".'],['Look and sound confident','Body language, eye contact and online setup.']] },
+{ s:'public-speaking', n:'Public Speaking', tag:'Stage & office', short:'Presentations, speeches and anchoring — structure your thoughts and hold any room.',
+  h1:'Own the stage.<br>Hold the room.', intro:'Learn to speak in front of 5 people or 500 — presentations, speeches, anchoring and college events, with real practice and feedback.',
+  dur:'[X] weeks', who:[['Students','Seminars, presentations and college events.'],['Professionals','Team meetings and client presentations.'],['Business owners','Pitches, launches and events.'],['Aspiring anchors','Hosting and compering with confidence.']],
+  mods:[['Beating stage fright','Where stage fear comes from and how to calm your body and mind before you speak.','Short talks in a safe group.'],
+  ['Structuring a talk','Simple frameworks for a clear opening, middle and memorable ending.','Planning a 3-minute talk.'],
+  ['Voice, pace & pauses','Use volume, speed and pauses to sound confident and keep attention.','Voice drills and recordings.'],
+  ['Body language & presence','Posture, gestures, eye contact and how to use the stage.','Video feedback on your delivery.'],
+  ['Storytelling','Turn facts into stories people remember.','Telling a personal story to the group.'],
+  ['Live speeches','Deliver real speeches and presentations with detailed feedback from Sufi.','A final speech in front of an audience.']],
+  out:[['Speak without shaking','Calm hands, steady voice.'],['Organise any talk in minutes','Clear structure every time.'],['Keep the audience engaged','Stories, pauses and presence.'],['Handle Q&A confidently','Think on your feet.']] },
+{ s:'fearless-confidence', n:'Fearless Confidence', tag:'Signature', short:'Beat nervousness and hesitation with proven techniques and a judgement-free practice space.',
+  h1:'Fear out.<br>Confidence in.', intro:'Sufi’s signature program for anyone who goes quiet out of fear — "log kya sochenge?" ends here. Small steps, safe space, real change.',
+  dur:'[X] weeks', who:[['Shy speakers','You know the answer but never speak up.'],['Homemakers','Rebuild confidence to speak outside home.'],['Students','Stop freezing in class and viva.'],['Professionals','Speak up in meetings without overthinking.']],
+  mods:[['Understanding your fear','Find exactly what triggers your nervousness and why.','A private fear-mapping session.'],
+  ['Mindset & self-talk','Replace "I’ll make a mistake" with thoughts that help you speak.','Daily confidence journaling.'],
+  ['Small speaking wins','Tiny daily challenges that build real confidence step by step.','One new speaking challenge each day.'],
+  ['Handling mistakes & judgement','What to do when you forget a word or someone laughs — and why it matters less than you think.','Speaking games where mistakes are welcome.'],
+  ['Speaking in front of others','Gradually move from 1-on-1 to small groups.','Group speaking rounds.'],
+  ['Confidence in real life','Calls, shops, offices, family functions — use your confidence everywhere.','Real-world speaking tasks.']],
+  out:[['Speak up without overthinking','Your voice, heard.'],['Stay calm when nervous','Tools that work in the moment.'],['Stop fearing mistakes','Mistakes become part of learning.'],['Feel proud of how you speak','Confidence that lasts.']] },
+{ s:'personality-soft-skills', n:'Personality & Soft Skills', tag:'Overall growth', short:'Body language, etiquette, emotional intelligence and how you carry yourself — at work and in life.',
+  h1:'Make every first<br>impression count.', intro:'How you walk in, sit, speak and listen says a lot about you. Build a confident, polished personality for interviews, work and life.',
+  dur:'[X] weeks', who:[['Students','Grow into confident young professionals.'],['Job seekers','Impress from the first handshake.'],['Professionals','Grow into leadership roles.'],['Anyone','Who wants to carry themselves better.']],
+  mods:[['Self-awareness & goals','Understand your strengths and where you want to grow.','A personal growth plan.'],
+  ['Body language','Posture, eye contact, smile and handshake.','Mirror and video drills.'],
+  ['Etiquette & grooming','Professional manners, dressing and online etiquette.','Do’s and don’ts checklists.'],
+  ['Communication style','Speak clearly, listen actively and respond calmly.','Conversation practice.'],
+  ['Emotional intelligence','Handle stress, criticism and difficult people.','Real-life scenario role-plays.'],
+  ['Presenting yourself','Bring it all together in interviews, meetings and social settings.','A final self-introduction showcase.']],
+  out:[['Walk in with confidence','Strong first impressions.'],['Communicate with clarity','Speak and listen better.'],['Handle pressure calmly','Emotional control.'],['Present yourself professionally','At work and in life.']] },
+{ s:'kids-teens', n:'Kids & Teens English', tag:'Ages [8–17]', short:'Fun, confident spoken English for school students — speaking, reading aloud, debates and stage confidence.',
+  h1:'Confident kids.<br>Fluent English.', intro:'Live, fun and interactive English classes for school students — so they speak up in class, shine on stage and grow up confident.',
+  dur:'[X] months', who:[['Shy kids','Who know English but hesitate to speak.'],['School students','Class presentations, orals and debates.'],['Teens','Confidence for competitions and interviews.'],['Parents','Who want an English-speaking habit at home.']],
+  mods:[['Speaking warm-ups','Games and daily-life conversations that make speaking fun.','Show-and-tell every class.'],
+  ['Vocabulary & reading aloud','New words every week and clear, expressive reading.','Reading stories aloud.'],
+  ['Grammar through games','Tenses and sentence building without boring rules.','Sentence-building challenges.'],
+  ['Storytelling & creativity','Tell stories, describe pictures and share ideas.','Creating and telling their own stories.'],
+  ['Debates & elocution','Speak for and against topics, and recite with confidence.','Mini debates with other kids.'],
+  ['Stage confidence','Speeches, anchoring and presenting in front of others.','A final showcase for parents.']],
+  out:[['Speak up in class','No more hesitation.'],['Read and speak clearly','Better pronunciation and expression.'],['Shine on stage','Speeches, debates and events.'],['Love English','A habit that grows with them.']] },
+{ s:'ielts-abroad', n:'IELTS & Study-Abroad Speaking', tag:'Going abroad', short:'IELTS speaking band boost, visa interview practice and everyday English for life abroad.',
+  h1:'Your band score.<br>Your visa. Your voice.', intro:'Targeted coaching for the IELTS speaking test and visa interviews — plus the everyday English you need once you land.',
+  dur:'[X] weeks', who:[['IELTS aspirants','Targeting a higher speaking band.'],['Students going abroad','University and visa interviews.'],['Working professionals','Moving abroad for jobs.'],['Families relocating','Everyday English for life abroad.']],
+  mods:[['IELTS speaking decoded','The 3 parts of the test and how examiners score fluency, vocabulary, grammar and pronunciation.','A baseline mock speaking test.'],
+  ['Part 1: Fluent answers','Answer personal questions naturally, without memorised scripts.','Rapid-fire question drills.'],
+  ['Part 2: The cue card','Plan and speak for 2 minutes on any topic.','Daily cue-card practice.'],
+  ['Part 3: Discussion','Give opinions, compare and explain with depth.','Discussion rounds with Sufi.'],
+  ['Visa & university interviews','Common questions, documents talk and staying calm.','Mock visa interviews.'],
+  ['Life-abroad English','Calls, banks, shops, workplace and making friends.','Real-life role-plays.']],
+  out:[['Boost your speaking band','Target band: [X]+.'],['Speak fluently in the test','No memorised answers.'],['Clear your visa interview','Confident and prepared.'],['Settle in with ease','Everyday English, sorted.']] },
+{ s:'pronunciation-accent', n:'Pronunciation & Accent', tag:'Sound natural', short:'Clear, neutral pronunciation so people understand you the first time.',
+  h1:'Be understood<br>the first time.', intro:'Clear pronunciation builds instant confidence. Fix common Indian-English sounds and speak in a clear, neutral accent.',
+  dur:'[X] weeks', who:[['Professionals','Calls with clients and global teams.'],['Students','Presentations and interviews.'],['Job seekers','BPO, aviation and customer roles.'],['Anyone','Who feels people don’t understand them.']],
+  mods:[['Sounds of English','The vowel and consonant sounds that matter most.','Sound drills with feedback.'],
+  ['Common Indian-English errors','v/w, s/sh, th sounds and other common mix-ups.','Before-and-after recordings.'],
+  ['Word stress','Where to put the stress so words sound natural.','Stress practice with daily words.'],
+  ['Intonation','Rise and fall of the voice for questions, statements and emotion.','Reading dialogues aloud.'],
+  ['Connected speech','How native speakers link words to sound smooth.','Shadowing short clips.'],
+  ['Reading aloud & recording','Bring it all together with regular recorded practice.','Weekly recordings reviewed by Sufi.']],
+  out:[['Speak clearly','People understand you first time.'],['Fix common mistakes','Sound more natural.'],['Use natural stress & tone','Expressive speaking.'],['Feel confident on calls','No more repeating yourself.']] }
+];
+const O = [
+{ s:'corporate-training', org:true, n:'Corporate Training', tag:'For companies', short:'Communication, presentation and confidence workshops for teams — online, customised to your industry.',
+  h1:'Teams that speak<br>with confidence.', intro:'Customised communication and soft-skills training for employees — from freshers to managers — delivered live online [or on-site].',
+  who:[['HR & L&D teams','Upskilling programs for employees.'],['Sales & support teams','Client calls, pitches and customer handling.'],['New-joiner batches','Onboarding communication training.'],['Managers & team leads','Leadership communication.']],
+  topics:[['Business English & email writing','Clear, professional emails, chats and reports.'],['Presentation skills','Structure, deliver and handle Q&A with confidence.'],['Client & customer communication','Calls, meetings, objections and follow-ups.'],['Meeting & stand-up communication','Updates, opinions and polite disagreement.'],['Leadership communication','Feedback, motivation and difficult conversations.'],['Confidence & public speaking','Beat hesitation and speak up at work.']],
+  formats:[['Half-day / 1-day workshop','High-energy session on one focused topic.','[X] hours'],['Multi-week program','Weekly live sessions with practice and assessment.','[X] weeks'],['1-on-1 executive coaching','Personal coaching for leaders and key staff.','Flexible']],
+  out:[['Clearer communication','Fewer misunderstandings, faster work.'],['More confident teams','People who speak up and contribute.'],['Better client experience','Professional calls and emails.'],['Measurable progress','Pre- and post-training assessment report.']] },
+{ s:'campus-workshops', org:true, n:'College & Campus Workshops', tag:'For colleges', short:'Placement-readiness workshops — interviews, GDs, resumes and confidence for final-year students.',
+  h1:'Placement-ready<br>students.', intro:'Interactive workshops for colleges and universities that prepare students for placements, internships and their first job.',
+  who:[['Training & Placement cells','Placement preparation drives.'],['Colleges & universities','Soft-skills and communication programs.'],['Student clubs','Events, guest sessions and bootcamps.'],['Coaching institutes','Interview-prep add-ons for students.']],
+  topics:[['Interview preparation','HR questions, "Tell me about yourself" and mock interviews.'],['Group discussion','Strategy and live mock GDs.'],['Resume & LinkedIn','Profiles that get shortlisted.'],['Spoken English for placements','Confident, clear everyday English.'],['Stage fear & confidence','Speak up in front of panels and audiences.'],['Professional etiquette','Body language, grooming and email etiquette.']],
+  formats:[['Guest session','A 1–2 hour high-impact seminar.','[X] hours'],['Placement bootcamp','Multi-day intensive before placement season.','[X] days'],['Semester program','Weekly sessions across the semester.','[X] weeks']],
+  out:[['Better placement results','Students ready for real interviews.'],['Confident students','Comfortable in GDs and panels.'],['Industry-ready skills','Communication recruiters look for.'],['Clear reports','Student-wise feedback for the college.']] },
+{ s:'train-the-trainer', org:true, n:'Train-the-Trainer', tag:'For educators', short:'Coaching for teachers and soft-skills trainers — teach spoken English and confidence the way Sufi does.',
+  h1:'Train the people<br>who train others.', intro:'A program for teachers, tutors and soft-skills trainers to deliver engaging, practice-first English and communication classes.',
+  who:[['School & college teachers','Make English classes interactive.'],['Soft-skills trainers','Sharpen delivery and methods.'],['Tutors starting out','Build confidence to teach and grow.'],['Institutes','Upskill their teaching team.']],
+  topics:[['Practice-first teaching','Get students speaking from minute one.'],['Lesson design','Plan engaging, level-based sessions.'],['Handling shy learners','Create a judgement-free space.'],['Giving feedback','Correct without discouraging.'],['Online class delivery','Engage learners on Zoom and Meet.'],['Your own delivery','Voice, presence and classroom confidence.']],
+  formats:[['Workshop','A focused one-day training.','[X] hours'],['Certification program','Multi-week training with practice teaching.','[X] weeks'],['Mentorship','Ongoing 1-on-1 guidance for trainers.','Flexible']],
+  out:[['More engaging classes','Students speak more.'],['Confident delivery','Teach with presence.'],['Ready-to-use methods','Activities and lesson plans.'],['[Certificate]','On completion — confirm with Sufi.']] }
+];
+const ALL = P.concat(O);
+const byS = Object.fromEntries(ALL.map(p => [p.s, p]));
+
+const AUD = [
+['student','College student','Campus placements se pehle confident ban jao.','Speak up in class, ace GDs and walk into placement interviews ready.',['spoken-english','interview-mastery']],
+['fresher','Job seeker','Crack your next interview with confidence.','Mock interviews, perfect answers and zero nervousness on the big day.',['interview-mastery']],
+['pro','Working professional','Speak up in meetings. Get noticed.','Present ideas clearly, handle client calls and lead with confidence.',['public-speaking','personality-soft-skills']],
+['home','Homemaker','Apne liye English seekho — bina jhijhak.','A friendly, judgement-free space to speak English at your own pace.',['spoken-english','fearless-confidence']],
+['govt','Govt-exam aspirant','Clear your interview and personality test.','Confident answers, posture and English for SSC, banking and other interviews.',['interview-mastery','personality-soft-skills']],
+['abroad','Going abroad','Your IELTS band and visa interview, sorted.','Speaking-test strategy, visa interview practice and English for life abroad.',['ielts-abroad']],
+['parent','Parent','Give your child the confidence to speak.','Fun, live English classes that help kids speak up in class and on stage.',['kids-teens']],
+['hr','HR / Company','Train your team to communicate better.','Customised communication and confidence training for employees, delivered live online.',['corporate-training']]
+];
+
+const orgCard = p => `<div class="card" style="background:var(--ink2);border-color:var(--ink2);color:#fff"><span class="tag" style="background:var(--amber);color:var(--on-acc)">${p.tag}</span><h3>${p.n}</h3><p style="color:var(--lav2)">${p.short}</p><a class="more" style="color:var(--acc-t)" href="#/program/${p.s}">See details →</a></div>`;
+const orgBlock = () => `<section class="dark"><div class="wrap"><p class="eyebrow">For organisations</p><h2 class="h2" style="margin-top:8px">Training for teams, colleges &amp; educators</h2><p class="lead">Customised, live programs for companies, colleges and institutes.</p><div class="grid g3">${O.map(orgCard).join('')}</div><div class="row" style="margin-top:32px"><a class="btn btn-amber" href="#/organisations">Explore training for organisations</a></div></div></section>`;
+const progCard = p => `<div class="card inv prog"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="#/program/${p.s}">See full program →</a></div>`;
+const cta = (t='Your first class is free.', s='Book a free demo and assessment call with Sufi — no pressure, just a friendly chat about your goals.') => `
+<section class="dark"><div class="wrap center"><h2 class="h2">${t}</h2><p class="lead">${s}</p>
+<div class="row" style="justify-content:center;margin-top:28px"><a class="btn btn-amber" href="#/contact">Book free demo</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to know about your English classes')}" target="_blank" rel="noopener">WhatsApp Sufi</a></div></div></section>`;
+const faqs = [
+['Are classes live or recorded?','All classes are 100% live and online, so you practise speaking in real time with Sufi.'],
+['I’m a complete beginner. Can I join?','Yes. Classes are in Hindi + English medium, and the free demo places you at the right level.'],
+['1-on-1 or group — which is right for me?','1-on-1 is fastest for interviews and deep fear. Batches are great value for daily speaking practice. Sufi will suggest one in your demo.'],
+['Which app are classes on?','[Zoom / Google Meet] — you only need a phone or laptop and internet.'],
+['I live outside India. Can I join?','Yes — classes are online, so you can join from anywhere. [Timings for other time zones.]'],
+['What are the fees and timings?','1-on-1: [₹ PRICE] · Batch: [₹ PRICE] · Morning and evening slots available.'],
+['Do you train companies and colleges?','Yes — Sufi runs customised corporate training, campus placement workshops and train-the-trainer programs. <a href="#/organisations">Request a proposal</a>.'],
+['What age are the kids & teens classes for?','[Ages 8–17 — confirm with Sufi], grouped by age and level.'],
+['Will I get a certificate?','[Yes / No — confirm with Sufi.]'],
+['What if I miss a class?','[Make-up class / recording policy — confirm with Sufi.]']
+];
+const faqHTML = list => list.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+const quotes = [['[Placed at Company]'],['[Homemaker, City]'],['[Working professional]'],['[College student]'],['[Govt-exam aspirant]'],['[Business owner]']];
+const quoteHTML = n => quotes.slice(0,n).map(q => `<figure class="card"><blockquote>“[Student testimonial — what changed after classes with Sufi.]”</blockquote><figcaption style="margin-top:8px;font-weight:600">[Name] · <span style="color:var(--muted);font-weight:400">${q[0]}</span></figcaption></figure>`).join('');
+
+/* ---------- pages ---------- */
+function home(){
+return `
+<section class="dark hero"><div class="wrap hero-in">
+<div style="flex:1 1 540px;min-width:0">
+<span class="pill">100% live online · 1-on-1 &amp; small batches · Hindi + English medium</span>
+<h1 style="margin-top:20px">Speak English<br>without fear.</h1>
+<p class="hin">Interview ho ya stage — ab bolo bina dare.</p>
+<p class="lead" style="color:var(--lav2)">Sufi helps students, job seekers, professionals, homemakers, kids — and entire teams — speak fluent English, crack interviews and face any audience with confidence.</p>
+<div class="row" style="margin-top:30px"><a class="btn btn-amber" href="#/contact">Book a free demo class</a><a class="btn btn-line" href="#/programs">Explore programs</a></div>
+<div class="stats"><div class="stat"><b>[X]+</b><span>students trained</span></div><div class="stat"><b>[X]+</b><span>interviews cracked</span></div><div class="stat"><b>[X.X]★</b><span>average rating</span></div></div>
+</div>
+<div class="aud">
+<p style="font-weight:600;color:var(--lav2)">I am a…</p>
+<div class="chips" id="chips">${AUD.map(a=>`<button class="chip" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>
+<div class="aud-card" id="audcard"></div>
+</div>
+</div></section>
+
+<div class="strip"><div class="wrap"><p>[X]+ students trained</p><p>1-on-1 personal coaching</p><p>Live online — learn from anywhere</p><p>First class free</p></div></div>
+
+<section><div class="wrap">
+<div class="center"><h2 class="h2">Sound familiar?</h2><p class="lead">You know the answer — but the words don’t come out. You’re not alone, and it’s completely fixable.</p></div>
+<div class="grid g4">
+<div class="card"><h3>“My mind goes blank in interviews”</h3><p>Nervousness hides your real skills from the interviewer.</p></div>
+<div class="card"><h3>“I think in Hindi, then translate”</h3><p>Slow, hesitant English that never feels natural.</p></div>
+<div class="card"><h3>“Log kya sochenge?”</h3><p>Fear of mistakes keeps you quiet in class, office and family functions.</p></div>
+<div class="card"><h3>“My hands shake on stage”</h3><p>Presentations, speeches and group discussions feel impossible.</p></div>
+</div></div></section>
+
+<section class="white"><div class="wrap">
+<p class="eyebrow">For individuals</p><h2 class="h2" style="margin-top:8px">Pick your goal. Sufi takes you there.</h2>
+<p class="lead">Every program is available as 1-on-1 coaching or a live small-group batch.</p>
+<div class="grid g4">${P.map(progCard).join('')}</div>
+</div></section>
+${orgBlock()}
+
+<section><div class="wrap">
+<div class="center"><h2 class="h2">How it works</h2></div>
+<div class="grid g4">
+<div><p class="step-n">1</p><h3 style="margin-top:16px;font-size:22px">Free demo + assessment</h3><p style="margin-top:8px;color:var(--muted)">A call with Sufi to understand your level, goal and what’s holding you back.</p></div>
+<div><p class="step-n">2</p><h3 style="margin-top:16px;font-size:22px">Your personal plan</h3><p style="margin-top:8px;color:var(--muted)">Choose 1-on-1 or a batch, and the program that fits your goal.</p></div>
+<div><p class="step-n">3</p><h3 style="margin-top:16px;font-size:22px">Speak, practise, repeat</h3><p style="margin-top:8px;color:var(--muted)">Live classes where you speak more than you listen — every single time.</p></div>
+<div><p class="step-n">4</p><h3 style="margin-top:16px;font-size:22px">Speak without fear</h3><p style="margin-top:8px;color:var(--muted)">Mock interviews and real-audience sessions until the fear is gone.</p></div>
+</div></div></section>
+
+<section class="white"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div class="ph" style="flex:1 1 340px;max-width:440px;aspect-ratio:1/1">[Sufi’s portrait]</div>
+<div style="flex:1 1 480px;min-width:0">
+<p class="eyebrow">Meet your coach</p><h2 class="h2" style="margin-top:8px">Hi, I’m Sufi Rani.</h2>
+<p style="margin-top:18px;font-size:18px;color:var(--body)">[Sufi’s story — how she started, years of experience, qualifications.] My mission is simple: no one should lose a job, a stage or a chance just because they were too nervous to speak.</p>
+<div class="row" style="margin-top:26px"><a class="btn btn-ink" href="#/about">Read Sufi’s story</a><a class="btn btn-line" href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">@eng_coach_sufi</a></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="center"><h2 class="h2">Real students. Real results.</h2></div>
+<div class="grid g3">${quoteHTML(3)}</div>
+<div class="center" style="margin-top:32px"><a class="btn btn-ink" href="#/results">See all results</a></div>
+</div></section>
+
+<section class="white"><div class="wrap" style="max-width:860px">
+<div class="center"><h2 class="h2">Questions</h2></div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:36px">${faqHTML(faqs.slice(0,4))}</div>
+<div class="center" style="margin-top:28px"><a href="#/faq" style="font-weight:600">See all questions →</a></div>
+</div></section>
+${cta()}`;
+}
+
+function programs(){
+return `
+<section class="dark page-hero"><div class="wrap">
+<p class="eyebrow">All programs</p><h1>Pick your goal.<br>Sufi takes you there.</h1>
+<p class="lead">${P.length} programs for individuals — each as 1-on-1 coaching or a live batch — plus customised training for companies, colleges and educators.</p>
+</div></section>
+<section><div class="wrap"><p class="eyebrow">For individuals</p><div class="grid g4" style="margin-top:20px">${P.map(progCard).join('')}</div></div></section>
+${orgBlock()}
+<section class="white"><div class="wrap">
+<div class="center"><h2 class="h2">Not sure where to start?</h2><p class="lead">Here’s what most learners choose.</p></div>
+<div class="grid g3">${AUD.map(a=>`<div class="card"><h3>${a[1]}</h3><p>${a[3]}</p><p style="color:var(--ink);font-weight:600">${a[4].map(s=>`<a href="#/program/${s}">${byS[s].n}</a>`).join(' + ')}</p></div>`).join('')}</div>
+</div></section>
+${cta()}`;
+}
+
+function program(p){
+return `
+<section class="dark page-hero"><div class="wrap">
+<a class="crumb" href="#/programs">← All programs</a>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end;margin-top:22px">
+<div style="flex:1 1 600px;min-width:0">
+<p class="eyebrow">Program · ${p.n}</p>
+<h1>${p.h1}</h1>
+<p class="lead">${p.intro}</p>
+<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#/contact/${p.s}">Book free demo</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to know more about the '+p.n+' program')}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+</div>
+<div class="facts">
+<div class="fact"><span>Duration</span><b>${p.dur}</b></div>
+<div class="fact"><span>Format</span><b>1-on-1 or batch</b></div>
+<div class="fact"><span>Mode</span><b>Live online</b></div>
+<div class="fact"><span>Language</span><b>Hindi + English</b></div>
+</div></div></div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Who it’s for</p>
+<div class="grid g4" style="margin-top:20px">${p.who.map(w=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<p class="eyebrow">What you’ll learn</p>
+<h2 class="h2" style="margin-top:8px">Your step-by-step plan</h2>
+<p class="lead">Tap a module to see what’s inside.</p>
+<div class="mods">
+<div class="mod-list" id="modlist">${p.mods.map((m,i)=>`<button class="mod${i?'':' on'}" data-i="${i}">Module ${i+1} · ${m[0]}</button>`).join('')}</div>
+<div class="mod-panel" id="modpanel"></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="center"><h2 class="h2">By the end, you will…</h2></div>
+<div class="grid g4">${p.out.map(o=>`<div class="card"><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join('')}</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<div class="center"><h2 class="h2">Choose how you learn</h2></div>
+<div class="grid g2">
+<div class="card" style="padding:36px;border:2px solid var(--ink)"><span class="tag" style="background:var(--amber);color:var(--on-acc)">Fastest results</span><h3 style="font-size:26px">1-on-1 ${p.n}</h3><p class="price">[₹ PRICE] <small>/ month</small></p><p>Personal plan, flexible slots and full attention on your goals.</p>
+<a class="btn btn-ink" style="margin-top:10px" href="${wa('Hi Sufi, I want a free demo for '+p.n+' (1-on-1)')}" target="_blank" rel="noopener">Book 1-on-1 demo</a></div>
+<div class="card" style="padding:36px"><span class="tag">Best value</span><h3 style="font-size:26px">${p.n} Batch</h3><p class="price">[₹ PRICE] <small>/ month</small></p><p>Small live batch with peer practice. Next batch: [DATE].</p>
+<a class="btn btn-line" style="margin-top:10px" href="${wa('Hi Sufi, I want to join the '+p.n+' batch')}" target="_blank" rel="noopener">Reserve my seat</a></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="center"><h2 class="h2">What students say</h2></div>
+<div class="grid g3">${quoteHTML(3)}</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+<h2 class="h2">Explore other programs</h2>
+<div class="grid g3">${P.filter(x=>x.s!==p.s).slice(0,3).map(progCard).join('')}</div>
+</div></section>
+${cta('Ready to start '+p.n+'?')}`;
+}
+
+function pricing(){
+return `
+<section class="dark page-hero"><div class="wrap">
+<p class="eyebrow">1-on-1 &amp; Batches</p><h1>Learn your way.</h1>
+<p class="lead">Every program is available as personal 1-on-1 coaching or a live small-group batch — all 100% online.</p>
+</div></section>
+<section><div class="wrap">
+<div class="grid g2" style="margin-top:0">
+<div class="card" style="padding:40px;border:2px solid var(--ink)">
+<span class="tag" style="background:var(--amber);color:var(--on-acc)">Fastest results</span>
+<h3 style="font-size:30px">1-on-1 Personal Coaching</h3>
+<p class="price">[₹ PRICE] <small>/ month</small></p>
+<ul class="ticks"><li>Personal plan built around your goal</li><li>Flexible timings — you choose the slot</li><li>Full attention on your speaking and fear points</li><li>Mock interviews and progress reports</li><li>Direct WhatsApp support from Sufi</li></ul>
+<a class="btn btn-ink" style="margin-top:14px" href="#/contact">Book 1-on-1 demo</a>
+</div>
+<div class="card" style="padding:40px">
+<span class="tag">Best value</span>
+<h3 style="font-size:30px">Live Group Batch</h3>
+<p class="price">[₹ PRICE] <small>/ month</small></p>
+<ul class="ticks"><li>Small batches of [X] learners</li><li>Morning and evening batches</li><li>Practise real conversations with peers</li><li>Group discussions and speaking games</li><li>Learn with people at your level</li></ul>
+<a class="btn btn-line" style="margin-top:14px" href="#/contact">Join next batch</a>
+</div></div>
+<div class="tbl"><table>
+<thead><tr><th>Feature</th><th>1-on-1</th><th>Group Batch</th></tr></thead>
+<tbody>
+<tr><td>Live online classes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Personal learning plan</td><td>Yes</td><td>Level-based</td></tr>
+<tr><td>Choose your own timing</td><td>Yes</td><td>Fixed batch slots</td></tr>
+<tr><td>Speaking time per class</td><td>Maximum</td><td>Shared with group</td></tr>
+<tr><td>Mock interviews</td><td>Unlimited</td><td>[X] per month</td></tr>
+<tr><td>Peer practice &amp; GDs</td><td>—</td><td>Yes</td></tr>
+<tr><td>Price</td><td>[₹ PRICE]</td><td>[₹ PRICE]</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="white"><div class="wrap" style="max-width:860px">
+<div class="center"><h2 class="h2">Pricing questions</h2></div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:36px">${faqHTML([faqs[2],faqs[5],faqs[9]])}</div>
+</div></section>
+${cta()}`;
+}
+
+function about(){
+return `
+<section class="dark page-hero"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 520px;min-width:0">
+<p class="eyebrow">About Sufi</p><h1>Hi, I’m Sufi Rani.</h1>
+<p class="lead">English coach, interview mentor and confidence builder. I help people find their voice — in English, and without fear.</p>
+<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#/contact">Book a free demo with me</a></div>
+</div>
+<div class="ph" style="flex:1 1 340px;max-width:420px;aspect-ratio:4/5">[Sufi’s photo — teaching on camera, smiling]</div>
+</div></section>
+<section><div class="wrap" style="max-width:860px">
+<p class="eyebrow">My story</p>
+<h2 class="h2" style="margin-top:8px">Why I teach</h2>
+<p style="margin-top:18px;font-size:18px;color:var(--body)">[Sufi’s story in her own words — where she’s from, how she learnt English, the moment she decided to teach, and the first student she helped.]</p>
+<p style="margin-top:16px;font-size:18px;color:var(--body)">[What makes her teaching different — practice-first, Hindi + English medium, a judgement-free space.]</p>
+<p style="margin-top:16px;font-size:18px;color:var(--body)">My mission is simple: no one should lose a job, a stage or a chance just because they were too nervous to speak.</p>
+</div></section>
+<section class="white"><div class="wrap">
+<div class="center"><h2 class="h2">At a glance</h2></div>
+<div class="grid g4">
+<div class="card"><h3 style="font-size:34px">[X]+</h3><p>Years of coaching</p></div>
+<div class="card"><h3 style="font-size:34px">[X]+</h3><p>Students trained</p></div>
+<div class="card"><h3 style="font-size:34px">[X]+</h3><p>Interviews cracked by students</p></div>
+<div class="card"><h3 style="font-size:34px">[X]+</h3><p>Instagram community</p></div>
+</div></div></section>
+<section><div class="wrap">
+<div class="center"><h2 class="h2">How Sufi teaches</h2></div>
+<div class="grid g3">
+<div class="card"><h3>Practice first</h3><p>You speak more than you listen in every class.</p></div>
+<div class="card"><h3>Judgement-free</h3><p>Mistakes are welcome — that’s how you learn.</p></div>
+<div class="card"><h3>Hindi + English</h3><p>Explained in the language you understand best.</p></div>
+<div class="card"><h3>Real-life focus</h3><p>Interviews, meetings, calls — real situations, not textbooks.</p></div>
+<div class="card"><h3>Personal attention</h3><p>Feedback on your speaking, every week.</p></div>
+<div class="card"><h3>Confidence + English</h3><p>We fix the fear, not just the grammar.</p></div>
+</div></div></section>
+<section class="white"><div class="wrap">
+<div class="center"><h2 class="h2">Qualifications &amp; experience</h2></div>
+<div class="grid g3">
+<div class="card"><h3>[Qualification / Degree]</h3><p>[Institution, year]</p></div>
+<div class="card"><h3>[Certification]</h3><p>[Issuing body]</p></div>
+<div class="card"><h3>[Experience / role]</h3><p>[Organisation, years]</p></div>
+</div>
+<div class="row" style="justify-content:center;margin-top:32px"><a class="btn btn-line" href="https://www.linkedin.com/in/sufi-rani-1343992b3" target="_blank" rel="noopener">View LinkedIn</a><a class="btn btn-line" href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">Follow @eng_coach_sufi</a></div>
+</div></section>
+${cta()}`;
+}
+
+function results(){
+return `
+<section class="dark page-hero"><div class="wrap">
+<p class="eyebrow">Results</p><h1>Real students.<br>Real results.</h1>
+<p class="lead">From nervous to confident — hear it from the people who did it.</p>
+<div class="stats"><div class="stat"><b>[X]+</b><span>students trained</span></div><div class="stat"><b>[X]+</b><span>interviews cracked</span></div><div class="stat"><b>[X.X]★</b><span>average rating</span></div></div>
+</div></section>
+<section><div class="wrap">
+<div class="grid g3" style="margin-top:0">${quoteHTML(6)}</div>
+</div></section>
+<section class="white"><div class="wrap">
+<div class="center"><h2 class="h2">Watch the transformation</h2><p class="lead">Student stories and speaking tips from Sufi’s Instagram.</p></div>
+<div class="grid g4">
+<div class="ph" style="aspect-ratio:9/16;max-height:380px">[Instagram reel — student before/after]</div>
+<div class="ph" style="aspect-ratio:9/16;max-height:380px">[Instagram reel — speaking tip]</div>
+<div class="ph" style="aspect-ratio:9/16;max-height:380px">[Instagram reel — mock interview]</div>
+<div class="ph" style="aspect-ratio:9/16;max-height:380px">[Instagram reel — class moment]</div>
+</div>
+<div class="center" style="margin-top:32px"><a class="btn btn-ink" href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">See more on Instagram</a></div>
+</div></section>
+<section><div class="wrap">
+<div class="center"><h2 class="h2">Where our students work</h2></div>
+<div class="grid g4">${['[Company logo]','[Company logo]','[Company logo]','[Company logo]'].map(x=>`<div class="ph" style="min-height:100px">${x}</div>`).join('')}</div>
+</div></section>
+${cta('Your success story starts here.')}`;
+}
+
+function faq(){
+return `
+<section class="dark page-hero"><div class="wrap">
+<p class="eyebrow">FAQ</p><h1>Questions? Answered.</h1>
+<p class="lead">Still unsure? Message Sufi on WhatsApp — she replies personally.</p>
+</div></section>
+<section><div class="wrap" style="max-width:860px">
+<div style="display:flex;flex-direction:column;gap:12px">${faqHTML(faqs)}</div>
+</div></section>
+${cta('Still have a question?','Ask Sufi directly on WhatsApp, or book a free demo class.')}`;
+}
+
+function contact(pre){
+const p = byS[pre];
+if (p && p.org) return orgs(pre);
+return `
+<section class="dark page-hero"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 440px;min-width:0">
+<p class="eyebrow">Book free demo</p><h1>Your first class<br>is free.</h1>
+<p class="lead">Fill this in and WhatsApp opens with your message ready — Sufi replies personally.</p>
+<div style="margin-top:32px;display:flex;flex-direction:column;gap:14px;font-size:16px">
+<p><span style="color:var(--lav)">WhatsApp / Call:</span> <a href="https://wa.me/917667735034" target="_blank" rel="noopener" style="color:var(--acc-t);font-weight:600">+91 76677 35034</a></p>
+<p><span style="color:var(--lav)">Instagram:</span> <a href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener" style="color:var(--acc-t);font-weight:600">@eng_coach_sufi</a></p>
+<p><span style="color:var(--lav)">Email:</span> <a href="mailto:hello@speakwithsufi.com" style="color:var(--acc-t);font-weight:600">hello@speakwithsufi.com</a></p>
+<p><span style="color:var(--lav)">Class hours:</span> [Mon–Sat, 7 AM – 10 PM]</p>
+</div>
+</div>
+<form class="book" id="book">
+<label>Your name<input id="f-name" type="text" required autocomplete="name"></label>
+<label>I am a<select id="f-who">${AUD.map(a=>`<option>${a[1]}</option>`).join('')}<option>Other</option></select></label>
+<label>I want help with<select id="f-goal">${P.map(x=>`<option value="${x.n}"${p&&p.s===x.s?' selected':''}>${x.n}</option>`).join('')}<option>Not sure — help me choose</option></select></label>
+<p style="font-size:14px;color:var(--muted)">Booking for a company or college? <a href="#/organisations">Request a training proposal →</a></p>
+<div><p style="font-weight:500;font-size:15px;margin-bottom:6px">Class type</p><div class="seg" id="f-mode"><button type="button" class="on">1-on-1</button><button type="button">Group batch</button></div></div>
+<label>Preferred time<select id="f-time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></label>
+<label>Anything Sufi should know? (optional)<textarea id="f-msg" rows="3"></textarea></label>
+<button class="btn btn-amber" type="submit" style="margin-top:6px;font-size:17px">Book my free demo on WhatsApp</button>
+</form>
+</div></section>
+<section><div class="wrap">
+<div class="center"><h2 class="h2">What happens next?</h2></div>
+<div class="grid g3">
+<div><p class="step-n">1</p><h3 style="margin-top:16px;font-size:22px">Sufi replies</h3><p style="margin-top:8px;color:var(--muted)">Usually within [a few hours] on WhatsApp.</p></div>
+<div><p class="step-n">2</p><h3 style="margin-top:16px;font-size:22px">Free demo call</h3><p style="margin-top:8px;color:var(--muted)">A friendly chat and quick speaking assessment.</p></div>
+<div><p class="step-n">3</p><h3 style="margin-top:16px;font-size:22px">Your plan</h3><p style="margin-top:8px;color:var(--muted)">The right program and format for your goal.</p></div>
+</div></div></section>`;
+}
+
+
+function propForm(pre){
+return `<form class="book" id="prop">
+<h3 style="font-size:24px">Request a training proposal</h3>
+<label>Your name<input id="p-name" type="text" required autocomplete="name"></label>
+<label>Organisation<input id="p-org" type="text" required autocomplete="organization"></label>
+<label>Your role<input id="p-role" type="text" placeholder="e.g. HR Manager, TPO, Principal"></label>
+<label>Training needed<select id="p-prog">${O.map(x=>`<option value="${x.n}"${pre===x.s?' selected':''}>${x.n}</option>`).join('')}<option>Something custom</option></select></label>
+<label>Number of participants<select id="p-size"><option>Under 20</option><option>20–50</option><option>50–200</option><option>200+</option></select></label>
+<div><p style="font-weight:500;font-size:15px;margin-bottom:6px">Delivery</p><div class="seg" id="p-mode"><button type="button" class="on">Live online</button><button type="button">On-site [if available]</button></div></div>
+<label>Goals or timeline (optional)<textarea id="p-msg" rows="3"></textarea></label>
+<button class="btn btn-amber" type="submit" style="margin-top:6px;font-size:17px">Send request on WhatsApp</button>
+<p style="font-size:14px;color:var(--muted)">Prefer email? <a href="mailto:hello@speakwithsufi.com?subject=Training%20proposal%20request">hello@speakwithsufi.com</a></p>
+</form>`;
+}
+
+function orgs(pre){
+return `
+<section class="dark page-hero"><div class="wrap">
+<p class="eyebrow">For organisations</p><h1>Confident communicators,<br>across your organisation.</h1>
+<p class="lead">Customised, live training for companies, colleges and institutes — designed around your people, your industry and your goals.</p>
+<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#request">Request a proposal</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to discuss training for my organisation')}" target="_blank" rel="noopener">Talk on WhatsApp</a></div>
+</div></section>
+<section><div class="wrap">
+<div class="grid g3" style="margin-top:0">${O.map(p=>`<div class="card"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="#/program/${p.s}">See details →</a></div>`).join('')}</div>
+</div></section>
+<section class="white"><div class="wrap">
+<div class="center"><h2 class="h2">How we work with you</h2></div>
+<div class="grid g4">
+<div><p class="step-n">1</p><h3 style="margin-top:16px;font-size:22px">Needs discussion</h3><p style="margin-top:8px;color:var(--muted)">A call to understand your people, challenges and goals.</p></div>
+<div><p class="step-n">2</p><h3 style="margin-top:16px;font-size:22px">Custom plan</h3><p style="margin-top:8px;color:var(--muted)">A tailored outline, schedule and proposal.</p></div>
+<div><p class="step-n">3</p><h3 style="margin-top:16px;font-size:22px">Live training</h3><p style="margin-top:8px;color:var(--muted)">Interactive, practice-heavy sessions — not lectures.</p></div>
+<div><p class="step-n">4</p><h3 style="margin-top:16px;font-size:22px">Assessment &amp; report</h3><p style="margin-top:8px;color:var(--muted)">Before-and-after assessment with a progress report.</p></div>
+</div></div></section>
+<section><div class="wrap">
+<div class="center"><h2 class="h2">Trusted by</h2><p class="lead">[Logos of companies, colleges and institutes Sufi has trained.]</p></div>
+<div class="grid g4">${['[Logo]','[Logo]','[Logo]','[Logo]'].map(x=>`<div class="ph" style="min-height:100px">${x}</div>`).join('')}</div>
+</div></section>
+<section class="dark" id="request"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 400px;min-width:0"><h2 class="h2">Let’s plan your training.</h2><p class="lead">Share a few details and Sufi will get back with a custom proposal within [2 working days].</p>
+<ul class="ticks" style="margin-top:28px;color:var(--lav2)"><li>Customised to your team and industry</li><li>Live online — any location</li><li>Pre- and post-training assessment</li><li>Flexible schedules and batch sizes</li></ul></div>
+${propForm(pre)}
+</div></section>`;
+}
+
+function orgProgram(p){
+return `
+<section class="dark page-hero"><div class="wrap">
+<a class="crumb" href="#/organisations">← For organisations</a>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end;margin-top:22px">
+<div style="flex:1 1 600px;min-width:0">
+<p class="eyebrow">${p.tag} · ${p.n}</p>
+<h1>${p.h1}</h1>
+<p class="lead">${p.intro}</p>
+<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#/contact/${p.s}">Request a proposal</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to discuss '+p.n+' for my organisation')}" target="_blank" rel="noopener">Talk on WhatsApp</a></div>
+</div>
+<div class="facts">
+<div class="fact"><span>Delivery</span><b>Live online</b></div>
+<div class="fact"><span>Group size</span><b>Flexible</b></div>
+<div class="fact"><span>Content</span><b>Customised</b></div>
+<div class="fact"><span>Pricing</span><b>Custom quote</b></div>
+</div></div></div></section>
+<section><div class="wrap">
+<p class="eyebrow">Who it’s for</p>
+<div class="grid g4" style="margin-top:20px">${p.who.map(w=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('')}</div>
+</div></section>
+<section class="white"><div class="wrap">
+<p class="eyebrow">Training topics</p><h2 class="h2" style="margin-top:8px">Pick the topics. We customise the rest.</h2>
+<div class="grid g3">${p.topics.map((t,i)=>`<div class="card"><p class="step-n" style="width:40px;height:40px;font-size:17px">${i+1}</p><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div>
+</div></section>
+<section><div class="wrap">
+<div class="center"><h2 class="h2">Formats</h2></div>
+<div class="grid g3">${p.formats.map((f,i)=>`<div class="card${i===1?' inv':''}" style="padding:32px">${i===1?'<span class="tag">Most chosen</span>':''}<h3 style="font-size:24px">${f[0]}</h3><p>${f[1]}</p><p style="font-weight:600;${i===1?'color:#fff':'color:var(--ink)'}">Duration: ${f[2]}</p></div>`).join('')}</div>
+</div></section>
+<section class="white"><div class="wrap">
+<div class="center"><h2 class="h2">What your organisation gets</h2></div>
+<div class="grid g4">${p.out.map(o=>`<div class="card"><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join('')}</div>
+</div></section>
+<section class="dark" id="request"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:1 1 400px;min-width:0"><h2 class="h2">Bring ${p.n} to your team.</h2><p class="lead">Tell us about your group and Sufi will share a customised plan and quote.</p></div>
+${propForm(p.s)}
+</div></section>
+<section><div class="wrap">
+<h2 class="h2">Other training for organisations</h2>
+<div class="grid g3">${O.filter(x=>x.s!==p.s).map(progCard).join('')}</div>
+</div></section>`;
+}
+
+/* ---------- router ---------- */
+const app = document.getElementById('app');
+const titles = {'':'Speak English Without Fear',programs:'Programs',pricing:'1-on-1 & Batches',about:'About Sufi',results:'Results',faq:'FAQ',contact:'Book Free Demo',organisations:'For Organisations'};
+function route(){
+const parts = location.hash.replace(/^#\/?/,'').split('/');
+const r = parts[0] || '', arg = parts[1];
+let html, title;
+if (r === 'program' && byS[arg]) { const p = byS[arg]; html = p.org ? orgProgram(p) : program(p); title = p.n; }
+else if (r === 'organisations') html = orgs();
+else if (r === 'programs') html = programs();
+else if (r === 'pricing') html = pricing();
+else if (r === 'about') html = about();
+else if (r === 'results') html = results();
+else if (r === 'faq') html = faq();
+else if (r === 'contact') html = contact(arg);
+else html = home();
+app.innerHTML = html;
+document.title = 'SpeakWithSufi — ' + (title || titles[r] || titles['']);
+document.querySelectorAll('.links a').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'program' ? (byS[arg] && byS[arg].org ? 'organisations' : 'programs') : r)));
+document.getElementById('links').classList.remove('open');
+window.scrollTo(0,0);
+bind(r === 'program' ? byS[arg] : null);
+}
+
+function bind(p){
+const chips = document.getElementById('chips');
+if (chips){
+const show = id => {
+const a = AUD.find(x=>x[0]===id);
+chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c.dataset.a===id));
+document.getElementById('audcard').innerHTML = `<h3>${a[2]}</h3><p style="color:var(--muted)">${a[3]}</p><p style="font-size:15px;margin-top:4px"><b>Recommended:</b> ${a[4].map(s=>`<a href="#/program/${s}">${byS[s].n}</a>`).join(' + ')}</p><a class="btn btn-ink" href="#/contact/${a[4][0]}" style="align-self:flex-start;margin-top:6px;min-height:44px;padding:11px 20px;font-size:15px">Start with a free demo</a>`;
+};
+chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) show(b.dataset.a); });
+show('fresher');
+}
+const list = document.getElementById('modlist');
+if (list && p){
+const show = i => {
+const m = p.mods[i];
+list.querySelectorAll('.mod').forEach((b,k)=>b.classList.toggle('on', k===i));
+document.getElementById('modpanel').innerHTML = `<p style="color:var(--acc-t);font-weight:600">Module ${i+1} of ${p.mods.length}</p><h3>${m[0]}</h3><p style="color:var(--lav2);font-size:17px">${m[1]}</p><p style="margin-top:8px;color:var(--lav)"><b style="color:#fff">You’ll practise:</b> ${m[2]}</p>`;
+};
+list.addEventListener('click', e => { const b = e.target.closest('.mod'); if (b) show(+b.dataset.i); });
+show(0);
+}
+const prop = document.getElementById('prop');
+if (prop){
+const seg = document.getElementById('p-mode');
+seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); });
+prop.addEventListener('submit', e => {
+e.preventDefault();
+const v = id => document.getElementById(id).value.trim();
+let msg = `Hi Sufi! I'm ${v('p-name')}${v('p-role')?' ('+v('p-role')+')':''} from ${v('p-org')}. We'd like a training proposal.\n• Training: ${v('p-prog')}\n• Participants: ${v('p-size')}\n• Delivery: ${seg.querySelector('.on').textContent}`;
+if (v('p-msg')) msg += `\n• Details: ${v('p-msg')}`;
+window.open(wa(msg), '_blank', 'noopener');
+});
+}
+const form = document.getElementById('book');
+if (form){
+const seg = document.getElementById('f-mode');
+seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); });
+form.addEventListener('submit', e => {
+e.preventDefault();
+const v = id => document.getElementById(id).value.trim();
+const mode = seg.querySelector('.on').textContent;
+let msg = `Hi Sufi! I'm ${v('f-name')} (${v('f-who')}). I'd like a free demo class.\n• Program: ${v('f-goal')}\n• Class type: ${mode}\n• Preferred time: ${v('f-time')}`;
+if (v('f-msg')) msg += `\n• Note: ${v('f-msg')}`;
+window.open(wa(msg), '_blank', 'noopener');
+});
+}
+}
+
+document.getElementById('fprog').innerHTML = P.map(p=>`<li><a href="#/program/${p.s}">${p.n}</a></li>`).join('');
+document.getElementById('forg').innerHTML = O.map(p=>`<li><a href="#/program/${p.s}">${p.n}</a></li>`).join('') + '<li><a href="#/organisations">Request a proposal</a></li>';
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => { const l = document.getElementById('links'); const o = l.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+document.addEventListener('click', e => {
+const l = e.target.closest('a[href^="#"]');
+if (!l || l.getAttribute('href').startsWith('#/')) return;
+const el = document.getElementById(l.getAttribute('href').slice(1));
+if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+});
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
