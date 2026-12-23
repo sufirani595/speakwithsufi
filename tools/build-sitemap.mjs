@@ -40,7 +40,7 @@ const pages = [
 
 const list = hashMode ? [['/', '1.0', 'weekly']] : pages;
 const note = hashMode
-  ? `\n<!-- Hash routing is in use: search engines strip #fragments, so only the\n     root URL is indexable. Run without --hash after switching to real paths. -->`
+  ? `\n<!-- Hash routing is in use: search engines strip #fragments, so only the\n     root URL is indexable. Re-run in path mode after switching to real paths. -->`
   : '';
 
 const body = list.map(([loc, pri, freq]) => `  <url>
