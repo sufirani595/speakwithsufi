@@ -13,7 +13,7 @@ const ok = (label, cond, extra = '') => { console.log(`  ${cond ? 'PASS' : '!! F
 console.log('--- routes render distinct content ---');
 const ROUTES = ['/', '/programs', '/pricing', '/about', '/results', '/faq', '/contact', '/organisations',
   '/program/spoken-english', '/program/interview-mastery', '/program/kids-teens', '/program/ielts-abroad',
-  '/program/corporate-training', '/program/campus-workshops', '/program/train-the-trainer', '/contact/spoken-english', '/privacy'];
+  '/program/corporate-training', '/program/campus-workshops', '/program/train-the-trainer', '/contact/spoken-english', '/privacy', '/refunds'];
 const seen = new Map();
 for (const r of ROUTES) {
   nav(r);

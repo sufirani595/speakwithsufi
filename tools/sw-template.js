@@ -34,6 +34,14 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  // Fonts: fetched once, then served from the device forever.
+  if (request.destination === 'font' || /\.woff2$/.test(url.pathname)) {
+    e.respondWith(caches.match(request).then(hit => hit || fetch(request).then(r => {
+      const copy = r.clone(); caches.open(SHELL).then(c => c.put(request, copy)); return r;
+    })));
+    return;
+  }
+
   // Images: answer from cache immediately, then quietly refresh.
   if (request.destination === 'image') {
     e.respondWith(caches.match(request).then(hit => {

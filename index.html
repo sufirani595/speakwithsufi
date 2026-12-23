@@ -35,20 +35,29 @@
 <link rel="icon" href="/assets/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<!-- Fonts are served from this domain, so there is no third-party connection to
+     set up and no visitor data leaving the site. Both are variable fonts: one
+     file each covers every weight the design uses. -->
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-latin.woff2" crossorigin>
 <link rel="manifest" href="/site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts load without blocking the first paint: the stylesheet is fetched at
-     high priority but applied once ready, so text shows immediately in the
-     fallback face and swaps in. noscript keeps it working with JS disabled. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <style>
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;
+font-stretch:100%;font-display:swap;src:url(/assets/fonts/bricolage-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;
+font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2')}
+
 :root{--ink:#0F4C5C;--ink2:#155E6E;--ink3:#0A3540;--amber:#FF7A59;--acc-t:#FF9B80;--on-acc:#0B2E36;--bg:#F7F5F0;--line:#E2E0D8;--muted:#4B5B60;--body:#2F3E43;--soft:#E3F1EF;--lav:#B9DCD6;--lav2:#DCEFEC}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.13em;margin-left:.1em}
+.star{width:.8em;height:.8em;display:inline-block;vertical-align:.01em;margin-left:.06em;color:var(--amber)}
+.crumb .ico{margin:0 .18em 0 0}
+a:hover .ico{transform:translateX(2px)}
+.crumb:hover .ico{transform:translateX(-2px)}
+.ico{transition:transform .18s ease}
+@media(prefers-reduced-motion:reduce){.ico{transition:none}}
 body{margin:0;font-family:Inter,'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.1}
 p{margin:0}
@@ -251,13 +260,13 @@ form.book [aria-invalid="true"]{border-color:#B4442A}
 <nav aria-label="Programs for individuals"><h4>For individuals</h4><ul id="fprog"></ul></nav>
 <nav aria-label="Programs for organisations"><h4>For organisations</h4><ul id="forg"></ul></nav>
 <nav aria-label="Explore"><h4>Explore</h4><ul>
-<li><a href="/pricing">1-on-1 &amp; Batches</a></li><li><a href="/about">About Sufi</a></li><li><a href="/results">Results</a></li><li><a href="/faq">FAQ</a></li><li><a href="/contact">Book free demo</a></li><li><a href="/privacy">Privacy</a></li></ul></nav>
+<li><a href="/pricing">1-on-1 &amp; Batches</a></li><li><a href="/about">About Sufi</a></li><li><a href="/results">Results</a></li><li><a href="/faq">FAQ</a></li><li><a href="/contact">Book free demo</a></li><li><a href="/refunds">Fees &amp; refunds</a></li><li><a href="/privacy">Privacy</a></li></ul></nav>
 <div><h4>Connect</h4><ul>
 <li><a href="https://wa.me/916201417378" target="_blank" rel="noopener">WhatsApp: +91 62014 17378</a></li>
 <li><a href="https://www.linkedin.com/in/sufi-rani-1343992b3" target="_blank" rel="noopener">LinkedIn</a></li>
 <li><a href="mailto:sufirani595@gmail.com">sufirani595@gmail.com</a></li></ul></div>
 </div>
-<p style="margin-top:40px;border-top:1px solid var(--ink2);padding-top:20px">© 2026 SpeakWithSufi · speakwithsufi.com · <a href="/privacy">Privacy</a></p>
+<p style="margin-top:40px;border-top:1px solid var(--ink2);padding-top:20px">© 2026 SpeakWithSufi · speakwithsufi.com · <a href="/refunds">Fees &amp; refunds</a> · <a href="/privacy">Privacy</a></p>
 </div>
 </footer>
 
@@ -394,9 +403,9 @@ const AUD = [
 ['hr','HR / Company','Train your team to communicate better.','Customised communication and confidence training for employees, delivered live online.',['corporate-training']]
 ];
 
-const orgCard = p => `<div class="card" style="background:var(--ink2);border-color:var(--ink2);color:#fff"><span class="tag" style="background:var(--amber);color:var(--on-acc)">${p.tag}</span><h3>${p.n}</h3><p style="color:var(--lav2)">${p.short}</p><a class="more" style="color:var(--acc-t)" href="/program/${p.s}">See details →</a></div>`;
+const orgCard = p => `<div class="card" style="background:var(--ink2);border-color:var(--ink2);color:#fff"><span class="tag" style="background:var(--amber);color:var(--on-acc)">${p.tag}</span><h3>${p.n}</h3><p style="color:var(--lav2)">${p.short}</p><a class="more" style="color:var(--acc-t)" href="/program/${p.s}">See details ${ARROW_R}</a></div>`;
 const orgBlock = () => `<section class="dark"><div class="wrap"><p class="eyebrow">For organisations</p><h2 class="h2" style="margin-top:8px">Training for teams, colleges &amp; educators</h2><p class="lead">Customised, live programs for companies, colleges and institutes.</p><div class="grid g3">${O.map(orgCard).join('')}</div><div class="row" style="margin-top:32px"><a class="btn btn-amber" href="/organisations">Explore training for organisations</a></div></div></section>`;
-const progCard = p => `<div class="card inv prog"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="/program/${p.s}">See full program →</a></div>`;
+const progCard = p => `<div class="card inv prog"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="/program/${p.s}">See full program ${ARROW_R}</a></div>`;
 const cta = (t='Your first class is free.', s='Book a free demo and assessment call with Sufi — no pressure, just a friendly chat about your goals.') => `
 <section class="dark"><div class="wrap center"><h2 class="h2">${t}</h2><p class="lead">${s}</p>
 <div class="row" style="justify-content:center;margin-top:28px"><a class="btn btn-amber" href="/contact">Book free demo</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to know about your English classes')}" target="_blank" rel="noopener">WhatsApp Sufi</a></div></div></section>`;
@@ -412,6 +421,15 @@ const faqs = [
 ['Will I get a certificate?','Yes — you get a course completion certificate when you finish your program, which you can add to your LinkedIn profile or your CV.'],
 ['What if I miss a class?','You can reschedule up to 3 sessions during your program. Just message Sufi on WhatsApp as early as you can and she will fit them back into your plan.']
 ];
+/* Arrows and the rating star are drawn as SVG rather than typed as characters.
+   Two reasons: the webfont's latin subset does not contain them, so they would
+   fall back to whatever the device has; and the star glyph in particular looks
+   different on every platform. These look identical everywhere and inherit the
+   surrounding text colour and size. */
+const ARROW_R = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 10h12M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW_L = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 10h-12M9.5 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const STAR = '<svg class="star" viewBox="0 0 20 19" aria-hidden="true" focusable="false"><path d="M10 0l2.76 6.03 6.59.72-4.9 4.44 1.34 6.5L10 14.4 4.21 17.7l1.34-6.5L.65 6.75l6.59-.72z" fill="currentColor"/></svg>';
+
 const faqHTML = list => list.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 /* Student testimonials. Add one entry per student and every section below
    fills in automatically. Leave the array empty and they all hide themselves,
@@ -444,7 +462,7 @@ return `
 <p class="hin">Whether it’s an interview or a stage — you’ll be ready.</p>
 <p class="lead" style="color:var(--lav2)">Sufi helps students, job seekers, professionals, homemakers, kids — and entire teams — speak fluent English, crack interviews and face any audience with confidence.</p>
 <div class="row" style="margin-top:30px"><a class="btn btn-amber" href="/contact">Book a free demo class</a><a class="btn btn-line" href="/programs">Explore programs</a></div>
-<div class="stats"><div class="stat"><b>500+</b><span>learners trained</span></div><div class="stat"><b>800+</b><span>sessions delivered</span></div><div class="stat"><b>4.9★</b><span>average rating</span></div></div>
+<div class="stats"><div class="stat"><b>500+</b><span>learners trained</span></div><div class="stat"><b>800+</b><span>sessions delivered</span></div><div class="stat"><b>4.9${STAR}</b><span>average rating</span></div></div>
 </div>
 <div class="aud">
 <p style="font-weight:600;color:var(--lav2)">I am a…</p>
@@ -498,7 +516,7 @@ ${hasQuotes() ? `<section><div class="wrap">
 <section class="white"><div class="wrap" style="max-width:860px">
 <div class="center"><h2 class="h2">Questions</h2></div>
 <div style="display:flex;flex-direction:column;gap:12px;margin-top:36px">${faqHTML(faqs.slice(0,4))}</div>
-<div class="center" style="margin-top:28px"><a href="/faq" style="font-weight:600">See all questions →</a></div>
+<div class="center" style="margin-top:28px"><a href="/faq" style="font-weight:600">See all questions ${ARROW_R}</a></div>
 </div></section>
 ${cta()}`;
 }
@@ -521,7 +539,7 @@ ${cta()}`;
 function program(p){
 return `
 <section class="dark page-hero"><div class="wrap">
-<a class="crumb" href="/programs">← All programs</a>
+<a class="crumb" href="/programs">${ARROW_L} All programs</a>
 <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end;margin-top:22px">
 <div style="flex:1 1 600px;min-width:0">
 <p class="eyebrow">Program · ${p.n}</p>
@@ -643,7 +661,7 @@ return `
 <div class="card"><h3 style="font-size:34px">4+</h3><p>Years of professional experience</p></div>
 <div class="card"><h3 style="font-size:34px">500+</h3><p>Learners trained</p></div>
 <div class="card"><h3 style="font-size:34px">800+</h3><p>Sessions delivered</p></div>
-<div class="card"><h3 style="font-size:34px">4.9★</h3><p>Average rating</p></div>
+<div class="card"><h3 style="font-size:34px">4.9${STAR}</h3><p>Average rating</p></div>
 </div></div></section>
 <section><div class="wrap">
 <div class="center"><h2 class="h2">How Sufi teaches</h2></div>
@@ -672,7 +690,7 @@ return `
 <section class="dark page-hero"><div class="wrap">
 <p class="eyebrow">Results</p><h1>Real students.<br>Real results.</h1>
 <p class="lead">From nervous to confident — hear it from the people who did it.</p>
-<div class="stats"><div class="stat"><b>500+</b><span>learners trained</span></div><div class="stat"><b>800+</b><span>sessions delivered</span></div><div class="stat"><b>4.9★</b><span>average rating</span></div></div>
+<div class="stats"><div class="stat"><b>500+</b><span>learners trained</span></div><div class="stat"><b>800+</b><span>sessions delivered</span></div><div class="stat"><b>4.9${STAR}</b><span>average rating</span></div></div>
 </div></section>
 ${hasQuotes() ? `<section><div class="wrap">
 <div class="grid g3" style="margin-top:0">${quoteHTML(6)}</div>
@@ -682,6 +700,114 @@ ${cta('Your success story starts here.')}`;
 
 function legalSection(h, body){
 return `<h2 style="font-size:22px;margin:34px 0 10px">${h}</h2>${body}`;
+}
+
+function refunds(){
+return `
+<section class="dark page-hero"><div class="wrap">
+<p class="eyebrow">Fees &amp; refunds</p><h1>No lock-in. No fine print.</h1>
+<p class="lead">Your first class is free, you pay one month at a time, and you can stop whenever you like. The rest of this page is just that, said properly.</p>
+</div></section>
+
+<section><div class="wrap" style="max-width:780px">
+<p style="color:var(--muted)">Last updated: December 2026</p>
+
+<div class="card" style="margin:8px 0 10px">
+<h2 style="font-size:20px;margin:0 0 12px">The short version</h2>
+<ul style="margin:0;padding-left:20px;line-height:1.85">
+<li>The first class is free. No card, no deposit, nothing to cancel.</li>
+<li>You pay month by month. There is no contract and no joining fee.</li>
+<li>Not right for you? Tell Sufi within your first two paid classes and you get all of it back.</li>
+<li>After that you can stop at the end of any month. No notice, no penalty.</li>
+<li>If Sufi cancels a class, you never lose it.</li>
+</ul>
+</div>
+
+${legalSection('Before you pay anything', `
+<p>Everyone starts with a free demo class and a short speaking assessment.
+Nothing is charged for it and no payment details are asked for. Its whole
+purpose is so that you can decide, after actually being taught, whether this
+suits you &mdash; and so Sufi can be honest with you if it does not.</p>
+<p>Fees are agreed on that call, once it is clear what you actually need. They
+are not published here because a complete beginner and someone polishing their
+interview answers should not be quoted the same thing.</p>`)}
+
+${legalSection('How paying works', `
+<p>Fees are paid one month in advance. There is no admission fee, no
+registration charge, no materials to buy, and no minimum number of months you
+have to commit to.</p>
+<p>Your place &mdash; a batch seat or a fixed 1-on-1 slot &mdash; is held for
+the month you have paid for. That is what the fee reserves, which is why
+cancelling halfway through a month does not refund the rest of it.</p>`)}
+
+${legalSection('If it is not right for you', `
+<p><strong>Within your first two paid classes, you can ask for your money
+back in full.</strong> No form, no reason needed, and no awkwardness &mdash;
+just tell Sufi. She would far rather return a month's fee than keep a student
+who is not getting anywhere.</p>
+<p>This applies once, to your first paid month.</p>`)}
+
+${legalSection('Stopping later on', `
+<p>You can stop at the end of any month. Tell Sufi before the next month
+starts and nothing further is charged. There is no notice period and no
+cancellation fee.</p>
+<p>The fee for the month already running is not refunded, because your seat
+was held and the classes were scheduled around it. If you leave mid-month you
+are welcome to attend the classes you have paid for.</p>`)}
+
+${legalSection('Missing a class', `
+<p>Life happens. You can reschedule <strong>up to 3 classes a month</strong>,
+as long as you let Sufi know before the class is due to start. Rescheduled
+classes are fitted into the same month wherever possible.</p>
+<p>Beyond those three, or if you simply do not turn up without telling anyone,
+the class counts as taught. This is not meant as a punishment &mdash; a held
+slot cannot be given to anyone else at short notice.</p>`)}
+
+${legalSection('Taking a break', `
+<p>Exams, a wedding, a new job, illness &mdash; you can pause for up to four
+weeks without losing your place or your fee, once during a course. Tell Sufi
+before the month you want to pause, and the fee carries forward instead of
+being charged again.</p>`)}
+
+${legalSection('If Sufi has to cancel', `
+<p>Then you never lose it. The class is rescheduled at a time that suits you,
+and if no time can be found, that class is refunded or added to your next
+month, whichever you prefer.</p>
+<p>If a batch does not run because too few people join, you are offered a
+different batch, a switch to 1-on-1, or your money back in full.</p>`)}
+
+${legalSection('What is not refunded', `
+<ul>
+<li>Classes you have already attended.</li>
+<li>Classes missed without notice, once the three reschedules are used.</li>
+<li>The remainder of a month once it has begun, except in the first-two-classes
+case above, or where Sufi has been unable to teach.</li>
+</ul>`)}
+
+${legalSection('How to ask for a refund', `
+<p>Message Sufi on WhatsApp at
+<a href="https://wa.me/916201417378" target="_blank" rel="noopener">+91 62014 17378</a>
+or write to <a href="mailto:sufirani595@gmail.com">sufirani595@gmail.com</a>.
+Say which program you joined and when you paid &mdash; that is all that is
+needed.</p>
+<p>You will get an answer within 2 working days, and approved refunds are
+returned within 7 working days, by the same method you paid with. Any fee the
+bank or payment provider charges to send the money back is not deducted from
+you.</p>`)}
+
+${legalSection('Companies and colleges', `
+<p>Corporate training, campus workshops and train-the-trainer programs are
+quoted individually, and their payment and cancellation terms are set out in
+the written proposal for that piece of work. Where the proposal and this page
+disagree, the proposal is what counts.</p>`)}
+
+${legalSection('Fairness', `
+<p>These terms are written to be read, not to be argued over. If something here
+has worked out unfairly in your particular case, say so &mdash; it will be
+looked at properly. Indian law applies, and the courts at Chandigarh have
+jurisdiction.</p>`)}
+</div></section>
+${cta('Try a class first.','Nothing above matters until you have sat in a free demo and seen how it feels.')}`;
 }
 
 function privacy(){
@@ -717,13 +843,12 @@ marketing — ever.</p>`)}
 
 ${legalSection('What this website collects by itself', `
 <p>No cookies are set by this site. There is no login, no advertising pixel and
-no cross-site tracking.</p>
+no cross-site tracking. Typefaces are served from this domain rather than from
+Google Fonts, so loading a page does not announce your visit to anyone else.</p>
 <ul>
 <li><strong>Hosting logs.</strong> The site is hosted on Vercel, which keeps
 standard server logs — your IP address, browser and the page requested — to
 keep the site running and to block abuse.</li>
-<li><strong>Fonts.</strong> Typefaces are loaded from Google Fonts, so Google
-receives your IP address when the page loads.</li>
 <li><strong>Offline copies.</strong> Your browser stores a copy of the pages
 and images so the site opens quickly next time and still works without a
 connection. That copy lives on your device only. Clearing your browser's site
@@ -789,7 +914,7 @@ return `
 <label>Your name<input id="f-name" type="text" required autocomplete="name"></label>
 <label>I am a<select id="f-who">${AUD.map(a=>`<option>${a[1]}</option>`).join('')}<option>Other</option></select></label>
 <label>I want help with<select id="f-goal">${P.map(x=>`<option value="${x.n}"${p&&p.s===x.s?' selected':''}>${x.n}</option>`).join('')}<option>Not sure — help me choose</option></select></label>
-<p style="font-size:14px;color:var(--muted)">Booking for a company or college? <a href="/organisations">Request a training proposal →</a></p>
+<p style="font-size:14px;color:var(--muted)">Booking for a company or college? <a href="/organisations">Request a training proposal ${ARROW_R}</a></p>
 <div><p style="font-weight:500;font-size:15px;margin-bottom:6px">Class type</p><div class="seg" id="f-mode"><button type="button" class="on">1-on-1</button><button type="button">Group batch</button></div></div>
 <label>Preferred time<select id="f-time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></label>
 <label>Anything Sufi should know? (optional)<textarea id="f-msg" rows="3"></textarea></label>
@@ -828,7 +953,7 @@ return `
 <div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#request">Request a proposal</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to discuss training for my organisation')}" target="_blank" rel="noopener">Talk on WhatsApp</a></div>
 </div></section>
 <section><div class="wrap">
-<div class="grid g3" style="margin-top:0">${O.map(p=>`<div class="card"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="/program/${p.s}">See details →</a></div>`).join('')}</div>
+<div class="grid g3" style="margin-top:0">${O.map(p=>`<div class="card"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="/program/${p.s}">See details ${ARROW_R}</a></div>`).join('')}</div>
 </div></section>
 <section class="white"><div class="wrap">
 <div class="center"><h2 class="h2">How we work with you</h2></div>
@@ -854,7 +979,7 @@ ${propForm(pre)}
 function orgProgram(p){
 return `
 <section class="dark page-hero"><div class="wrap">
-<a class="crumb" href="/organisations">← For organisations</a>
+<a class="crumb" href="/organisations">${ARROW_L} For organisations</a>
 <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end;margin-top:22px">
 <div style="flex:1 1 600px;min-width:0">
 <p class="eyebrow">${p.tag} · ${p.n}</p>
@@ -946,7 +1071,7 @@ return `
 /* ---------- router ---------- */
 const app = document.getElementById('app');
 const cleanPath = () => location.pathname.replace(/\/+$/,'') || '/';
-const titles = {'':'Speak English Without Fear',programs:'Programs',pricing:'1-on-1 & Batches',about:'About Sufi',results:'Results',faq:'FAQ',contact:'Book Free Demo',organisations:'For Organisations',privacy:'Privacy'};
+const titles = {'':'Speak English Without Fear',programs:'Programs',pricing:'1-on-1 & Batches',about:'About Sufi',results:'Results',faq:'FAQ',contact:'Book Free Demo',organisations:'For Organisations',privacy:'Privacy',refunds:'Fees & Refunds'};
 const descs = {
 '':'Live online Spoken English, Interview preparation, Public Speaking and Confidence coaching with Sufi. 1-on-1 and small batches. Hindi + English medium.',
 programs:'Eight live online programs — spoken English, interview mastery, public speaking, confidence, personality, kids & teens, IELTS speaking and pronunciation. 1-on-1 or small batch.',
@@ -956,7 +1081,8 @@ results:'Student stories and results — interviews cracked, stage fear beaten a
 faq:'Answers on class format, levels, timings, fees, apps used, certificates and make-up classes for SpeakWithSufi live online coaching.',
 contact:'Book a free demo and speaking assessment with Sufi. Fill in a few details and WhatsApp opens with your message ready.',
 organisations:'Customised live communication training for companies, colleges and educators — corporate workshops, placement bootcamps and train-the-trainer programs.',
-privacy:'How SpeakWithSufi handles your details \u2014 what the booking form does, what is kept, and how to have it removed.'
+privacy:'How SpeakWithSufi handles your details \u2014 what the booking form does, what is kept, and how to have it removed.',
+refunds:'Fees, cancellations and refunds at SpeakWithSufi \u2014 free first class, monthly payment, no lock-in, and a full refund within your first two paid classes.'
 };
 const setMeta = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
 
@@ -972,6 +1098,7 @@ else if (r === 'about') html = about();
 else if (r === 'results') html = results();
 else if (r === 'faq') html = faq();
 else if (r === 'privacy') html = privacy();
+else if (r === 'refunds') html = refunds();
 else if (r === 'contact') html = contact(arg);
 else if (r === '') html = home();
 else { html = notFound(); title = 'Page not found'; desc = descs['']; known = false; }

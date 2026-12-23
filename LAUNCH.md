@@ -24,7 +24,7 @@ share card, and the privacy policy.
 | 🔴 | Google Analytics Measurement ID | you — `node tools/configure.mjs --ga G-…` |
 | 🔴 | Search Console verification token | you — `node tools/configure.mjs --verify …` |
 | 🔴 | Google Business Profile | you — needs phone/postcard verification |
-| 🟡 | Refund & cancellation terms | you decide, then I write the page |
+| 🟡 | Confirm the refund terms I drafted | see /refunds — four numbers to approve |
 | 🟡 | Check the email address is right | LinkedIn shows a different one |
 | ⚪ | Business registration / GST | only if you invoice companies |
 

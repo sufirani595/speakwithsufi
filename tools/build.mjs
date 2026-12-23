@@ -38,11 +38,11 @@ const stub = {
 const api = new Function('document', 'location', 'window', 'history', 'matchMedia', `
 ${pure}
 return {P,O,ALL,byS,titles,descs,schemaJSON,
-        home,programs,program,pricing,about,results,faq,privacy,contact,orgs,orgProgram,notFound};
+        home,programs,program,pricing,about,results,faq,privacy,refunds,contact,orgs,orgProgram,notFound};
 `)(stub, { pathname: '/', hash: '' }, { addEventListener() {} }, {}, () => ({ matches: false }));
 
 const { P, O, byS, titles, descs, schemaJSON,
-        home, programs, program, pricing, about, results, faq, privacy, contact, orgs, orgProgram } = api;
+        home, programs, program, pricing, about, results, faq, privacy, refunds, contact, orgs, orgProgram } = api;
 
 // ---- the route table -------------------------------------------------------
 const pages = [
@@ -53,6 +53,7 @@ const pages = [
   ['/about',          () => about(),       'about'],
   ['/results',        () => results(),     'results'],
   ['/faq',            () => faq(),         'faq'],
+  ['/refunds',        () => refunds(),     'refunds'],
   ['/privacy',        () => privacy(),     'privacy'],
   ['/contact',        () => contact(),     'contact'],
 ];
@@ -131,7 +132,9 @@ writeFileSync(join(DIST, jsName), script);
 // Service worker: the hashed filenames are baked in, so a new build gets a new
 // cache version and the old one is dropped automatically.
 const shellFiles = [
-  '/', '/' + cssName, '/' + jsName, '/assets/img/logo-light.png', '/assets/img/sufi.jpg',
+  '/', '/' + cssName, '/' + jsName,
+  '/assets/fonts/inter-latin.woff2', '/assets/fonts/bricolage-latin.woff2',
+  '/assets/img/logo-light.png', '/assets/img/sufi.jpg',
 ];
 const sw = readFileSync(join(ROOT, 'tools/sw-template.js'), 'utf8')
   .replace('__VERSION__', hash(cssRaw + script).slice(0, 8))

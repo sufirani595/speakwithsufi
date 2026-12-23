@@ -22,7 +22,9 @@ tools/sw-template.js    service worker source (hashes injected at build time)
 tools/serve.py          local dev server: no caching, SPA fallback
 tools/configure.mjs     sets the Google Analytics / Search Console values
 tools/test.mjs          test suite (needs: npm i -D jsdom)
-assets/img/             logo variants, Sufi's photo, OG cover source
+assets/fonts/           self-hosted woff2 — no third-party font requests
+assets/icons/           app icons and favicons, cut from the logo mark
+assets/img/             logo variants, Sufi's photo, the social share card
 dist/                   build output — git-ignored, regenerate with the build
 ```
 
@@ -113,6 +115,19 @@ Until the analytics ID is set, no tracking script loads at all — which is why
 the site currently needs no cookie banner.
 
 See `LAUNCH.md` for the rest (Google Business Profile, refund terms).
+
+## Fonts and icons
+
+Both typefaces are variable fonts served from this domain — one file each
+covers every weight the design uses, 123 KB for the pair. Nothing is requested
+from Google, so a page load does not tell anyone else that someone visited.
+
+Three characters the design needed — the two arrows and the rating star — are
+absent from both fonts' latin subsets. They are drawn as inline SVG instead of
+typed as text, which also means the star looks the same on every platform
+rather than borrowing whatever glyph the device happens to have.
+
+If you ever change a font file, rename it. They are cached for 30 days.
 
 ## Colour contrast
 
