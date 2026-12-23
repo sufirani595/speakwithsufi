@@ -34,6 +34,7 @@ const pages = [
   ['/results', '0.7', 'monthly'],
   ['/contact', '0.8', 'monthly'],
   ['/faq', '0.6', 'monthly'],
+  ['/privacy', '0.3', 'yearly'],
   ...P.map(p => [`/program/${p.s}`, '0.8', 'monthly']),
   ...O.map(p => [`/program/${p.s}`, '0.7', 'monthly']),
 ];

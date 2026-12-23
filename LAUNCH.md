@@ -8,6 +8,30 @@ they block going live. 48 questions in 10 groups.
 
 ---
 
+## Status as of 23 December 2026
+
+Groups 1–8 are **done** — every placeholder is filled with real content, and
+`node tools/test.mjs` guards against any creeping back in.
+
+Also done since: real paths so all 31 pages can be indexed, prerendered static
+HTML, extracted and cached CSS/JS, a service worker, app icons, the social
+share card, and the privacy policy.
+
+**What is actually left:**
+
+| | What | Who can do it |
+|---|---|---|
+| 🔴 | Google Analytics Measurement ID | you — `node tools/configure.mjs --ga G-…` |
+| 🔴 | Search Console verification token | you — `node tools/configure.mjs --verify …` |
+| 🔴 | Google Business Profile | you — needs phone/postcard verification |
+| 🟡 | Refund & cancellation terms | you decide, then I write the page |
+| 🟡 | Check the email address is right | LinkedIn shows a different one |
+| ⚪ | Business registration / GST | only if you invoice companies |
+
+Everything below is the original checklist, kept for reference.
+
+---
+
 ## 1. Proof numbers 🔴
 
 These appear in **four** places (homepage hero, the orange strip, About,

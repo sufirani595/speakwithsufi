@@ -20,6 +20,7 @@ tools/build.mjs         prerenders every route into dist/
 tools/build-sitemap.mjs regenerates sitemap.xml
 tools/sw-template.js    service worker source (hashes injected at build time)
 tools/serve.py          local dev server: no caching, SPA fallback
+tools/configure.mjs     sets the Google Analytics / Search Console values
 tools/test.mjs          test suite (needs: npm i -D jsdom)
 assets/img/             logo variants, Sufi's photo, OG cover source
 dist/                   build output — git-ignored, regenerate with the build
@@ -100,9 +101,18 @@ headers, and redirects for likely-mistyped URLs (`/courses`, `/book`, `/demo`…
 
 ## Before you go live
 
-See `LAUNCH.md`. Still open: Google Analytics ID (`GA_ID` in index.html),
-Search Console verification (the empty `google-site-verification` meta tag),
-app icon PNGs, the OG cover JPG export, and a privacy policy.
+Two values are still needed, and both come from your own Google account:
+
+```bash
+node tools/configure.mjs --show      # what is set right now
+node tools/configure.mjs --ga G-XXXXXXXXXX --verify <search-console-token>
+node tools/build.mjs                 # then redeploy
+```
+
+Until the analytics ID is set, no tracking script loads at all — which is why
+the site currently needs no cookie banner.
+
+See `LAUNCH.md` for the rest (Google Business Profile, refund terms).
 
 ## Colour contrast
 

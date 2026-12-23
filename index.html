@@ -22,6 +22,7 @@
 <meta property="og:title" content="SpeakWithSufi — Speak English Without Fear">
 <meta property="og:description" content="Live online Spoken English, Interview prep, Public Speaking and Confidence coaching with Sufi Rani. 1-on-1 and small batches. Hindi + English medium. First class free.">
 <meta property="og:image" content="https://speakwithsufi.com/assets/img/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SpeakWithSufi — live online English and confidence coaching with Sufi Rani">
@@ -30,7 +31,9 @@
 <meta name="twitter:description" content="Live online Spoken English, Interview prep and Confidence coaching. 1-on-1 and small batches. First class free.">
 <meta name="twitter:image" content="https://speakwithsufi.com/assets/img/og-cover.jpg">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;14&#39; fill=&#39;%230F4C5C&#39;/%3E%3Cpath d=&#39;M50 29.5a19 19 0 0 1-28 16.8L13 49l4.8-12.2A19 19 0 1 1 50 29.5z&#39; fill=&#39;none&#39; stroke=&#39;%23FF9B80&#39; stroke-width=&#39;4.5&#39; stroke-linejoin=&#39;round&#39;/%3E%3C/svg%3E">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
@@ -248,13 +251,13 @@ form.book [aria-invalid="true"]{border-color:#B4442A}
 <nav aria-label="Programs for individuals"><h4>For individuals</h4><ul id="fprog"></ul></nav>
 <nav aria-label="Programs for organisations"><h4>For organisations</h4><ul id="forg"></ul></nav>
 <nav aria-label="Explore"><h4>Explore</h4><ul>
-<li><a href="/pricing">1-on-1 &amp; Batches</a></li><li><a href="/about">About Sufi</a></li><li><a href="/results">Results</a></li><li><a href="/faq">FAQ</a></li><li><a href="/contact">Book free demo</a></li></ul></nav>
+<li><a href="/pricing">1-on-1 &amp; Batches</a></li><li><a href="/about">About Sufi</a></li><li><a href="/results">Results</a></li><li><a href="/faq">FAQ</a></li><li><a href="/contact">Book free demo</a></li><li><a href="/privacy">Privacy</a></li></ul></nav>
 <div><h4>Connect</h4><ul>
 <li><a href="https://wa.me/916201417378" target="_blank" rel="noopener">WhatsApp: +91 62014 17378</a></li>
 <li><a href="https://www.linkedin.com/in/sufi-rani-1343992b3" target="_blank" rel="noopener">LinkedIn</a></li>
 <li><a href="mailto:sufirani595@gmail.com">sufirani595@gmail.com</a></li></ul></div>
 </div>
-<p style="margin-top:40px;border-top:1px solid var(--ink2);padding-top:20px">© 2026 SpeakWithSufi · speakwithsufi.com</p>
+<p style="margin-top:40px;border-top:1px solid var(--ink2);padding-top:20px">© 2026 SpeakWithSufi · speakwithsufi.com · <a href="/privacy">Privacy</a></p>
 </div>
 </footer>
 
@@ -677,6 +680,85 @@ ${hasQuotes() ? `<section><div class="wrap">
 ${cta('Your success story starts here.')}`;
 }
 
+function legalSection(h, body){
+return `<h2 style="font-size:22px;margin:34px 0 10px">${h}</h2>${body}`;
+}
+
+function privacy(){
+return `
+<section class="dark page-hero"><div class="wrap">
+<p class="eyebrow">Privacy</p><h1>What happens to your details.</h1>
+<p class="lead">Short version: this site has no accounts, stores nothing about you on a server, and the booking form does not send anything anywhere until you press send yourself in WhatsApp.</p>
+</div></section>
+<section><div class="wrap" style="max-width:780px">
+<p style="color:var(--muted)">Last updated: December 2026</p>
+
+${legalSection('Who this is about', `
+<p>SpeakWithSufi is the online English and communication coaching practice of
+Sufi Rani, based in Chandigarh, India. If you have a question about anything on
+this page, write to
+<a href="mailto:sufirani595@gmail.com">sufirani595@gmail.com</a>.</p>`)}
+
+${legalSection('The booking form does not submit to us', `
+<p>When you fill in the demo or proposal form, nothing is transmitted when you
+press the button. Your answers are turned into a WhatsApp message in your own
+browser, and WhatsApp opens with that message ready. Until you choose to send
+it, nobody else has seen it — and you can edit or delete it first.</p>
+<p>Once you do send it, the conversation is an ordinary WhatsApp chat between
+you and Sufi, handled under
+<a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener nofollow" target="_blank" data-native>WhatsApp's own privacy policy</a>.</p>`)}
+
+${legalSection('What Sufi keeps once you become a student', `
+<p>To teach you, she keeps your name, phone number, what you want to work on,
+notes on your progress, and a record of fees paid. These are kept for as long
+as you are learning, and for a reasonable period afterwards so that she can
+issue a certificate or answer a query. They are not sold, rented or shared for
+marketing — ever.</p>`)}
+
+${legalSection('What this website collects by itself', `
+<p>No cookies are set by this site. There is no login, no advertising pixel and
+no cross-site tracking.</p>
+<ul>
+<li><strong>Hosting logs.</strong> The site is hosted on Vercel, which keeps
+standard server logs — your IP address, browser and the page requested — to
+keep the site running and to block abuse.</li>
+<li><strong>Fonts.</strong> Typefaces are loaded from Google Fonts, so Google
+receives your IP address when the page loads.</li>
+<li><strong>Offline copies.</strong> Your browser stores a copy of the pages
+and images so the site opens quickly next time and still works without a
+connection. That copy lives on your device only. Clearing your browser's site
+data removes it.</li>
+<li><strong>Analytics.</strong> If visitor statistics are switched on, Google
+Analytics records which pages are viewed, in aggregate. You can refuse it with
+any ad or script blocker, and nothing on the site stops working.</li>
+</ul>`)}
+
+${legalSection('Students under 18', `
+<p>Children aged 8 to 17 are welcome in the Kids &amp; Teens program. Under
+India's Digital Personal Data Protection Act, anyone under 18 is a child, so a
+parent or guardian must make the first contact and give consent before classes
+begin. Please do not have a child fill in the form themselves.</p>`)}
+
+${legalSection('Testimonials', `
+<p>Student names and words appear on the Results page only where that student
+has agreed to it. If you are quoted and want your name shortened or the quote
+taken down, ask and it will be removed — no reason needed, and it will not
+affect your classes.</p>`)}
+
+${legalSection('Your rights', `
+<p>You can ask what information is held about you, have it corrected, or have
+it deleted. Write to
+<a href="mailto:sufirani595@gmail.com">sufirani595@gmail.com</a> and you will
+get an answer within 30 days. If you are in the EU or UK, the GDPR gives you
+these rights; in India, the DPDP Act does.</p>`)}
+
+${legalSection('Changes', `
+<p>If this policy changes in a way that matters, the date at the top changes
+and current students are told directly.</p>`)}
+</div></section>
+${cta('Still have a question?','Ask Sufi on WhatsApp \u2014 she replies personally, usually within 24 hours.')}`;
+}
+
 function faq(){
 return `
 <section class="dark page-hero"><div class="wrap">
@@ -864,7 +946,7 @@ return `
 /* ---------- router ---------- */
 const app = document.getElementById('app');
 const cleanPath = () => location.pathname.replace(/\/+$/,'') || '/';
-const titles = {'':'Speak English Without Fear',programs:'Programs',pricing:'1-on-1 & Batches',about:'About Sufi',results:'Results',faq:'FAQ',contact:'Book Free Demo',organisations:'For Organisations'};
+const titles = {'':'Speak English Without Fear',programs:'Programs',pricing:'1-on-1 & Batches',about:'About Sufi',results:'Results',faq:'FAQ',contact:'Book Free Demo',organisations:'For Organisations',privacy:'Privacy'};
 const descs = {
 '':'Live online Spoken English, Interview preparation, Public Speaking and Confidence coaching with Sufi. 1-on-1 and small batches. Hindi + English medium.',
 programs:'Eight live online programs — spoken English, interview mastery, public speaking, confidence, personality, kids & teens, IELTS speaking and pronunciation. 1-on-1 or small batch.',
@@ -873,7 +955,8 @@ about:'Meet Sufi Rani — English coach, interview mentor and confidence builder
 results:'Student stories and results — interviews cracked, stage fear beaten and English spoken without hesitation, from learners coached by Sufi.',
 faq:'Answers on class format, levels, timings, fees, apps used, certificates and make-up classes for SpeakWithSufi live online coaching.',
 contact:'Book a free demo and speaking assessment with Sufi. Fill in a few details and WhatsApp opens with your message ready.',
-organisations:'Customised live communication training for companies, colleges and educators — corporate workshops, placement bootcamps and train-the-trainer programs.'
+organisations:'Customised live communication training for companies, colleges and educators — corporate workshops, placement bootcamps and train-the-trainer programs.',
+privacy:'How SpeakWithSufi handles your details \u2014 what the booking form does, what is kept, and how to have it removed.'
 };
 const setMeta = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
 
@@ -888,6 +971,7 @@ else if (r === 'pricing') html = pricing();
 else if (r === 'about') html = about();
 else if (r === 'results') html = results();
 else if (r === 'faq') html = faq();
+else if (r === 'privacy') html = privacy();
 else if (r === 'contact') html = contact(arg);
 else if (r === '') html = home();
 else { html = notFound(); title = 'Page not found'; desc = descs['']; known = false; }

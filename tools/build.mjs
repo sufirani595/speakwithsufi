@@ -38,11 +38,11 @@ const stub = {
 const api = new Function('document', 'location', 'window', 'history', 'matchMedia', `
 ${pure}
 return {P,O,ALL,byS,titles,descs,schemaJSON,
-        home,programs,program,pricing,about,results,faq,contact,orgs,orgProgram,notFound};
+        home,programs,program,pricing,about,results,faq,privacy,contact,orgs,orgProgram,notFound};
 `)(stub, { pathname: '/', hash: '' }, { addEventListener() {} }, {}, () => ({ matches: false }));
 
 const { P, O, byS, titles, descs, schemaJSON,
-        home, programs, program, pricing, about, results, faq, contact, orgs, orgProgram } = api;
+        home, programs, program, pricing, about, results, faq, privacy, contact, orgs, orgProgram } = api;
 
 // ---- the route table -------------------------------------------------------
 const pages = [
@@ -53,6 +53,7 @@ const pages = [
   ['/about',          () => about(),       'about'],
   ['/results',        () => results(),     'results'],
   ['/faq',            () => faq(),         'faq'],
+  ['/privacy',        () => privacy(),     'privacy'],
   ['/contact',        () => contact(),     'contact'],
 ];
 for (const p of P) pages.push([`/program/${p.s}`, () => program(p), 'program', p]);
