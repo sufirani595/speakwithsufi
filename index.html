@@ -386,7 +386,20 @@ const faqHTML = list => list.map(f => `<details><summary>${f[0]}</summary><p>${f
    fills in automatically. Leave the array empty and they all hide themselves,
    so the site never shows an invented quote.
        {q:'What they said.', name:'Priya', role:'College student'}        */
-const quotes = [];
+const quotes = [
+{q:"First time when I connected with you my English was not good. I used many apps but I didn't improve much\u2026 You always corrected me. You supported me a lot in improving my communication skills. You also help me to crack my interview. Thank you for boosting my confidence.",
+ name:"Swapna", role:"Cracked an interview after classes"},
+{q:"When I joined, I felt very hesitant while speaking in English. Whatever came in my mind, did not come on my lips\u2026 But your classes have changed me completely. I am not fluent yet, but now I have enough confidence that I can speak, I can express my ideas and opinions in English.",
+ name:"Spoken English student", role:"After a 2-month journey"},
+{q:"You are so friendly, and you explain every topic so clearly using easy words. No matter how many times we ask, you always answer with a smile\u2026 Your online one to one teaching method is the best and truly unique.",
+ name:"Dhanesh Kumar", role:"B.Tech student, Chandigarh"},
+{q:"I took three months of spoken English classes, and it was a great learning experience. She explains things clearly and makes every session engaging and interactive. She focuses on both grammar and speaking confidence, which helped me improve my fluency and pronunciation.",
+ name:"Jasvir Singh", role:"MBA Finance \u00b7 Assistant Manager, Accounts"},
+{q:"You have helped me become more confident in speaking English and expressing my thoughts in personal and professional life\u2026 Speaking English without hesitation. Improving pronunciation, voice modulation, and body language. Expressing my views clearly and confidently.",
+ name:"Rafeek", role:"Working professional"},
+{q:"Initially, I was very afraid of speaking English\u2026 But within just two or three days, I started noticing a change in myself. I began speaking without hesitation and started making sentences on my own\u2026 I also come from a Hindi-medium background. The confidence I have today has come from her guidance.",
+ name:"Spoken English student", role:"From a Hindi-medium background"}
+];
 const quoteHTML = n => quotes.slice(0,n).map(q => `<figure class="card"><blockquote>“${q.q}”</blockquote><figcaption style="margin-top:8px;font-weight:600">${q.name} · <span style="color:var(--muted);font-weight:400">${q.role}</span></figcaption></figure>`).join('');
 const hasQuotes = () => quotes.length > 0;
 
