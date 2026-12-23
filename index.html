@@ -298,7 +298,7 @@ const P = [
   ['Emotional intelligence','Handle stress, criticism and difficult people.','Real-life scenario role-plays.'],
   ['Presenting yourself','Bring it all together in interviews, meetings and social settings.','A final self-introduction showcase.']],
   out:[['Walk in with confidence','Strong first impressions.'],['Communicate with clarity','Speak and listen better.'],['Handle pressure calmly','Emotional control.'],['Present yourself professionally','At work and in life.']] },
-{ s:'kids-teens', n:'Kids & Teens English', tag:'Ages [8–17]', short:'Fun, confident spoken English for school students — speaking, reading aloud, debates and stage confidence.',
+{ s:'kids-teens', n:'Kids & Teens English', tag:'Ages 8–17', short:'Fun, confident spoken English for school students — speaking, reading aloud, debates and stage confidence.',
   h1:'Confident kids.<br>Fluent English.', intro:'Live, fun and interactive English classes for school students — so they speak up in class, shine on stage and grow up confident.',
   dur:'3–6 months', who:[['Shy kids','Who know English but hesitate to speak.'],['School students','Class presentations, orals and debates.'],['Teens','Confidence for competitions and interviews.'],['Parents','Who want an English-speaking habit at home.']],
   mods:[['Speaking warm-ups','Games and daily-life conversations that make speaking fun.','Show-and-tell every class.'],
@@ -331,7 +331,7 @@ const P = [
 ];
 const O = [
 { s:'corporate-training', org:true, n:'Corporate Training', tag:'For companies', short:'Communication, presentation and confidence workshops for teams — online, customised to your industry.',
-  h1:'Teams that speak<br>with confidence.', intro:'Customised communication and soft-skills training for employees — from freshers to managers — delivered live online [or on-site].',
+  h1:'Teams that speak<br>with confidence.', intro:'Customised communication and soft-skills training for employees — from freshers to managers — delivered live online.',
   who:[['HR & L&D teams','Upskilling programs for employees.'],['Sales & support teams','Client calls, pitches and customer handling.'],['New-joiner batches','Onboarding communication training.'],['Managers & team leads','Leadership communication.']],
   topics:[['Business English & email writing','Clear, professional emails, chats and reports.'],['Presentation skills','Structure, deliver and handle Q&A with confidence.'],['Client & customer communication','Calls, meetings, objections and follow-ups.'],['Meeting & stand-up communication','Updates, opinions and polite disagreement.'],['Leadership communication','Feedback, motivation and difficult conversations.'],['Confidence & public speaking','Beat hesitation and speak up at work.']],
   formats:[['Half-day / 1-day workshop','High-energy session on one focused topic.','[X] hours'],['Multi-week program','Weekly live sessions with practice and assessment.','[X] weeks'],['1-on-1 executive coaching','Personal coaching for leaders and key staff.','Flexible']],
@@ -377,7 +377,7 @@ const faqs = [
 ['I live outside India. Can I join?','Yes — classes are online, so you can join from anywhere. Sufi teaches Mon–Fri, 7 AM – 10 PM IST, which suits the Gulf well: an evening slot in India is late afternoon or early evening in the UAE, Saudi Arabia and Qatar. Message Sufi with your city and she will find a slot that works for you.'],
 ['What are the fees and timings?','Fees depend on the program you pick and whether you choose 1-on-1 or a batch, so Sufi agrees them with you on your free demo call — batches cost less than 1-on-1, and there is no joining fee. Morning and evening slots are available.'],
 ['Do you train companies and colleges?','Yes — Sufi runs customised corporate training, campus placement workshops and train-the-trainer programs. <a href="#/organisations">Request a proposal</a>.'],
-['What age are the kids & teens classes for?','[Ages 8–17 — confirm with Sufi], grouped by age and level.'],
+['What age are the kids & teens classes for?','Ages 8 to 17, grouped by age and level so every child practises with others at a similar stage.'],
 ['Will I get a certificate?','Yes — you get a course completion certificate when you finish your program, which you can add to your LinkedIn profile or your CV.'],
 ['What if I miss a class?','You can reschedule up to 3 sessions during your program. Just message Sufi on WhatsApp as early as you can and she will fit them back into your plan.']
 ];
@@ -681,7 +681,7 @@ return `
 <section><div class="wrap">
 <div class="center"><h2 class="h2">What happens next?</h2></div>
 <div class="grid g3">
-<div><p class="step-n">1</p><h3 style="margin-top:16px;font-size:22px">Sufi replies</h3><p style="margin-top:8px;color:var(--muted)">Usually within [a few hours] on WhatsApp.</p></div>
+<div><p class="step-n">1</p><h3 style="margin-top:16px;font-size:22px">Sufi replies</h3><p style="margin-top:8px;color:var(--muted)">Usually within 24 hours on WhatsApp.</p></div>
 <div><p class="step-n">2</p><h3 style="margin-top:16px;font-size:22px">Free demo call</h3><p style="margin-top:8px;color:var(--muted)">A friendly chat and quick speaking assessment.</p></div>
 <div><p class="step-n">3</p><h3 style="margin-top:16px;font-size:22px">Your plan</h3><p style="margin-top:8px;color:var(--muted)">The right program and format for your goal.</p></div>
 </div></div></section>`;
@@ -696,7 +696,6 @@ return `<form class="book" id="prop">
 <label>Your role<input id="p-role" type="text" placeholder="e.g. HR Manager, TPO, Principal"></label>
 <label>Training needed<select id="p-prog">${O.map(x=>`<option value="${x.n}"${pre===x.s?' selected':''}>${x.n}</option>`).join('')}<option>Something custom</option></select></label>
 <label>Number of participants<select id="p-size"><option>Under 20</option><option>20–50</option><option>50–200</option><option>200+</option></select></label>
-<div><p style="font-weight:500;font-size:15px;margin-bottom:6px">Delivery</p><div class="seg" id="p-mode"><button type="button" class="on">Live online</button><button type="button">On-site [if available]</button></div></div>
 <label>Goals or timeline (optional)<textarea id="p-msg" rows="3"></textarea></label>
 <button class="btn btn-amber" type="submit" style="margin-top:6px;font-size:17px">Send request on WhatsApp</button>
 <p style="font-size:14px;color:var(--muted)">Prefer email? <a href="mailto:hello@speakwithsufi.com?subject=Training%20proposal%20request">hello@speakwithsufi.com</a></p>
@@ -726,7 +725,7 @@ return `
 <div class="grid g4">${['[Logo]','[Logo]','[Logo]','[Logo]'].map(x=>`<div class="ph" style="min-height:100px">${x}</div>`).join('')}</div>
 </div></section>
 <section class="dark" id="request"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
-<div style="flex:1 1 400px;min-width:0"><h2 class="h2">Let’s plan your training.</h2><p class="lead">Share a few details and Sufi will get back with a custom proposal within [2 working days].</p>
+<div style="flex:1 1 400px;min-width:0"><h2 class="h2">Let’s plan your training.</h2><p class="lead">Share a few details and Sufi will get back with a custom proposal within 2 working days.</p>
 <ul class="ticks" style="margin-top:28px;color:var(--lav2)"><li>Customised to your team and industry</li><li>Live online — any location</li><li>Pre- and post-training assessment</li><li>Flexible schedules and batch sizes</li></ul></div>
 ${propForm(pre)}
 </div></section>`;
@@ -979,11 +978,10 @@ if (!note.isConnected) form.appendChild(note);
 
 const prop = document.getElementById('prop');
 if (prop){
-const seg = segment('p-mode','Delivery');
 handoff(prop,
 [{id:'p-name',min:2,msg:'Please add your name.'},{id:'p-org',min:2,msg:'Please add your organisation.'}],
 v => {
-let msg = `Hi Sufi! I'm ${v('p-name')}${v('p-role')?' ('+v('p-role')+')':''} from ${v('p-org')}. We'd like a training proposal.\n\u2022 Training: ${v('p-prog')}\n\u2022 Participants: ${v('p-size')}\n\u2022 Delivery: ${seg.querySelector('.on').textContent}`;
+let msg = `Hi Sufi! I'm ${v('p-name')}${v('p-role')?' ('+v('p-role')+')':''} from ${v('p-org')}. We'd like a training proposal.\n\u2022 Training: ${v('p-prog')}\n\u2022 Participants: ${v('p-size')}\n\u2022 Delivery: Live online`;
 if (v('p-msg')) msg += `\n\u2022 Details: ${v('p-msg')}`;
 return msg;
 });
