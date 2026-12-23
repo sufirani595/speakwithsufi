@@ -77,8 +77,11 @@ section{padding:88px 0}
 /* header */
 header{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:1px solid var(--ink2)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;color:#fff;text-decoration:none}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
 .logo span{color:var(--acc-t)}.logo:hover{color:#fff}
+.logo img{height:40px;width:auto;display:block}
+.flogo img{height:34px}
+@media(max-width:520px){.logo img{height:34px}}
 .links{display:flex;gap:26px;align-items:center}
 .links a{color:var(--lav2);text-decoration:none;font-size:15px;font-weight:500}
 .links a:hover,.links a.on{color:var(--acc-t)}
@@ -201,7 +204,7 @@ form.book [aria-invalid="true"]{border-color:#B4442A}
 
 <header>
 <div class="wrap nav">
-<a class="logo" href="#/">speakwith<span>sufi</span></a>
+<a class="logo" href="#/" aria-label="SpeakWithSufi — home"><img src="assets/img/logo-light.png" width="900" height="300" alt="SpeakWithSufi"></a>
 <nav class="links" id="links" aria-label="Main">
 <a href="#/" data-r="">Home</a>
 <a href="#/programs" data-r="programs">Programs</a>
@@ -224,7 +227,7 @@ form.book [aria-invalid="true"]{border-color:#B4442A}
 <div class="wrap">
 <div class="fgrid">
 <div>
-<a class="logo" href="#/" style="font-size:22px">speakwith<span>sufi</span></a>
+<a class="logo flogo" href="#/" aria-label="SpeakWithSufi — home"><img src="assets/img/logo-light.png" width="900" height="300" alt="SpeakWithSufi"></a>
 <p style="margin-top:12px;max-width:260px">Speak English without fear. Live online coaching by Sufi Rani — 1-on-1 and small batches.</p>
 </div>
 <nav aria-label="Programs for individuals"><h4>For individuals</h4><ul id="fprog"></ul></nav>
@@ -349,6 +352,11 @@ const O = [
   formats:[['Workshop','A focused one-day training.','Agreed with you'],['Certification program','Multi-week training with practice teaching.','Agreed with you'],['Mentorship','Ongoing 1-on-1 guidance for trainers.','Agreed with you']],
   out:[['More engaging classes','Students speak more.'],['Confident delivery','Teach with presence.'],['Ready-to-use methods','Activities and lesson plans.'],['Certificate on completion','Issued when you finish the program.']] }
 ];
+/* Organisations Sufi has trained. Add {name:'Acme Ltd'} or
+   {name:'Acme Ltd', logo:'assets/img/clients/acme.png'} and the
+   "Trusted by" section fills in; leave it empty and it hides itself. */
+const clients = [];
+
 const ALL = P.concat(O);
 const byS = Object.fromEntries(ALL.map(p => [p.s, p]));
 
@@ -651,10 +659,6 @@ ${hasQuotes() ? `<section><div class="wrap">
 </div>
 <div class="center" style="margin-top:32px"><a class="btn btn-ink" href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">See more on Instagram</a></div>
 </div></section>
-<section><div class="wrap">
-<div class="center"><h2 class="h2">Where our students work</h2></div>
-<div class="grid g4">${['[Company logo]','[Company logo]','[Company logo]','[Company logo]'].map(x=>`<div class="ph" style="min-height:100px">${x}</div>`).join('')}</div>
-</div></section>
 ${cta('Your success story starts here.')}`;
 }
 
@@ -738,10 +742,12 @@ return `
 <div><p class="step-n">3</p><h3 style="margin-top:16px;font-size:22px">Live training</h3><p style="margin-top:8px;color:var(--muted)">Interactive, practice-heavy sessions — not lectures.</p></div>
 <div><p class="step-n">4</p><h3 style="margin-top:16px;font-size:22px">Assessment &amp; report</h3><p style="margin-top:8px;color:var(--muted)">Before-and-after assessment with a progress report.</p></div>
 </div></div></section>
-<section><div class="wrap">
-<div class="center"><h2 class="h2">Trusted by</h2><p class="lead">[Logos of companies, colleges and institutes Sufi has trained.]</p></div>
-<div class="grid g4">${['[Logo]','[Logo]','[Logo]','[Logo]'].map(x=>`<div class="ph" style="min-height:100px">${x}</div>`).join('')}</div>
-</div></section>
+${clients.length ? `<section><div class="wrap">
+<div class="center"><h2 class="h2">Trusted by</h2><p class="lead">Companies, colleges and institutes Sufi has trained.</p></div>
+<div class="grid g4">${clients.map(c => c.logo
+  ? `<div class="ph" style="min-height:100px;background:#fff;border-style:solid;border-color:var(--line)"><img src="${c.logo}" alt="${c.name}" style="max-height:60px;width:auto"></div>`
+  : `<div class="ph" style="min-height:100px;font-weight:600;font-size:18px">${c.name}</div>`).join('')}</div>
+</div></section>` : ''}
 <section class="dark" id="request"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
 <div style="flex:1 1 400px;min-width:0"><h2 class="h2">Let’s plan your training.</h2><p class="lead">Share a few details and Sufi will get back with a custom proposal within 2 working days.</p>
 <ul class="ticks" style="margin-top:28px;color:var(--lav2)"><li>Customised to your team and industry</li><li>Live online — any location</li><li>Pre- and post-training assessment</li><li>Flexible schedules and batch sizes</li></ul></div>
