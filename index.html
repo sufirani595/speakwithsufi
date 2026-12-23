@@ -382,8 +382,13 @@ const faqs = [
 ['What if I miss a class?','You can reschedule up to 3 sessions during your program. Just message Sufi on WhatsApp as early as you can and she will fit them back into your plan.']
 ];
 const faqHTML = list => list.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
-const quotes = [['[Placed at Company]'],['[Homemaker, City]'],['[Working professional]'],['[College student]'],['[Govt-exam aspirant]'],['[Business owner]']];
-const quoteHTML = n => quotes.slice(0,n).map(q => `<figure class="card"><blockquote>“[Student testimonial — what changed after classes with Sufi.]”</blockquote><figcaption style="margin-top:8px;font-weight:600">[Name] · <span style="color:var(--muted);font-weight:400">${q[0]}</span></figcaption></figure>`).join('');
+/* Student testimonials. Add one entry per student and every section below
+   fills in automatically. Leave the array empty and they all hide themselves,
+   so the site never shows an invented quote.
+       {q:'What they said.', name:'Priya', role:'College student'}        */
+const quotes = [];
+const quoteHTML = n => quotes.slice(0,n).map(q => `<figure class="card"><blockquote>“${q.q}”</blockquote><figcaption style="margin-top:8px;font-weight:600">${q.name} · <span style="color:var(--muted);font-weight:400">${q.role}</span></figcaption></figure>`).join('');
+const hasQuotes = () => quotes.length > 0;
 
 /* ---------- pages ---------- */
 function home(){
@@ -439,11 +444,11 @@ ${orgBlock()}
 <div class="row" style="margin-top:26px"><a class="btn btn-ink" href="#/about">Read Sufi’s story</a><a class="btn btn-line" href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">@eng_coach_sufi</a></div>
 </div></div></section>
 
-<section><div class="wrap">
+${hasQuotes() ? `<section><div class="wrap">
 <div class="center"><h2 class="h2">Real students. Real results.</h2></div>
 <div class="grid g3">${quoteHTML(3)}</div>
 <div class="center" style="margin-top:32px"><a class="btn btn-ink" href="#/results">See all results</a></div>
-</div></section>
+</div></section>` : ''}
 
 <section class="white"><div class="wrap" style="max-width:860px">
 <div class="center"><h2 class="h2">Questions</h2></div>
@@ -510,14 +515,14 @@ return `
 <div class="grid g2">
 <div class="card" style="padding:36px;border:2px solid var(--ink)"><span class="tag" style="background:var(--amber);color:var(--on-acc)">Fastest results</span><h3 style="font-size:26px">1-on-1 ${p.n}</h3><p class="price">Affordable <small>monthly plans</small></p><p>Personal plan, flexible slots and full attention on your goals. Your exact fee is agreed on your free demo — no pressure, no joining fee.</p>
 <a class="btn btn-ink" style="margin-top:10px" href="${wa('Hi Sufi, I want a free demo for '+p.n+' (1-on-1)')}" target="_blank" rel="noopener">Book 1-on-1 demo</a></div>
-<div class="card" style="padding:36px"><span class="tag">Best value</span><h3 style="font-size:26px">${p.n} Batch</h3><p class="price">Even lighter <small>on your pocket</small></p><p>Small live batch with peer practice — the most affordable way to learn. Next batch: [DATE].</p>
+<div class="card" style="padding:36px"><span class="tag">Best value</span><h3 style="font-size:26px">${p.n} Batch</h3><p class="price">Even lighter <small>on your pocket</small></p><p>Small live batch with peer practice — the most affordable way to learn. Message Sufi on WhatsApp for the next start date.</p>
 <a class="btn btn-line" style="margin-top:10px" href="${wa('Hi Sufi, I want to join the '+p.n+' batch')}" target="_blank" rel="noopener">Reserve my seat</a></div>
 </div></div></section>
 
-<section><div class="wrap">
+${hasQuotes() ? `<section><div class="wrap">
 <div class="center"><h2 class="h2">What students say</h2></div>
 <div class="grid g3">${quoteHTML(3)}</div>
-</div></section>
+</div></section>` : ''}
 
 <section class="white"><div class="wrap">
 <h2 class="h2">Explore other programs</h2>
@@ -620,9 +625,9 @@ return `
 <p class="lead">From nervous to confident — hear it from the people who did it.</p>
 <div class="stats"><div class="stat"><b>1000+</b><span>students trained</span></div><div class="stat"><b>85%</b><span>interview success rate</span></div><div class="stat"><b>4.8★</b><span>average rating</span></div></div>
 </div></section>
-<section><div class="wrap">
+${hasQuotes() ? `<section><div class="wrap">
 <div class="grid g3" style="margin-top:0">${quoteHTML(6)}</div>
-</div></section>
+</div></section>` : ''}
 <section class="white"><div class="wrap">
 <div class="center"><h2 class="h2">Watch the transformation</h2><p class="lead">Student stories and speaking tips from Sufi’s Instagram.</p></div>
 <div class="grid g4">
