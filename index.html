@@ -334,19 +334,19 @@ const O = [
   h1:'Teams that speak<br>with confidence.', intro:'Customised communication and soft-skills training for employees — from freshers to managers — delivered live online.',
   who:[['HR & L&D teams','Upskilling programs for employees.'],['Sales & support teams','Client calls, pitches and customer handling.'],['New-joiner batches','Onboarding communication training.'],['Managers & team leads','Leadership communication.']],
   topics:[['Business English & email writing','Clear, professional emails, chats and reports.'],['Presentation skills','Structure, deliver and handle Q&A with confidence.'],['Client & customer communication','Calls, meetings, objections and follow-ups.'],['Meeting & stand-up communication','Updates, opinions and polite disagreement.'],['Leadership communication','Feedback, motivation and difficult conversations.'],['Confidence & public speaking','Beat hesitation and speak up at work.']],
-  formats:[['Half-day / 1-day workshop','High-energy session on one focused topic.','[X] hours'],['Multi-week program','Weekly live sessions with practice and assessment.','[X] weeks'],['1-on-1 executive coaching','Personal coaching for leaders and key staff.','Flexible']],
+  formats:[['Half-day / 1-day workshop','High-energy session on one focused topic.','Agreed with you'],['Multi-week program','Weekly live sessions with practice and assessment.','Agreed with you'],['1-on-1 executive coaching','Personal coaching for leaders and key staff.','Agreed with you']],
   out:[['Clearer communication','Fewer misunderstandings, faster work.'],['More confident teams','People who speak up and contribute.'],['Better client experience','Professional calls and emails.'],['Measurable progress','Pre- and post-training assessment report.']] },
 { s:'campus-workshops', org:true, n:'College & Campus Workshops', tag:'For colleges', short:'Placement-readiness workshops — interviews, GDs, resumes and confidence for final-year students.',
   h1:'Placement-ready<br>students.', intro:'Interactive workshops for colleges and universities that prepare students for placements, internships and their first job.',
   who:[['Training & Placement cells','Placement preparation drives.'],['Colleges & universities','Soft-skills and communication programs.'],['Student clubs','Events, guest sessions and bootcamps.'],['Coaching institutes','Interview-prep add-ons for students.']],
   topics:[['Interview preparation','HR questions, "Tell me about yourself" and mock interviews.'],['Group discussion','Strategy and live mock GDs.'],['Resume & LinkedIn','Profiles that get shortlisted.'],['Spoken English for placements','Confident, clear everyday English.'],['Stage fear & confidence','Speak up in front of panels and audiences.'],['Professional etiquette','Body language, grooming and email etiquette.']],
-  formats:[['Guest session','A 1–2 hour high-impact seminar.','[X] hours'],['Placement bootcamp','Multi-day intensive before placement season.','[X] days'],['Semester program','Weekly sessions across the semester.','[X] weeks']],
+  formats:[['Guest session','A 1–2 hour high-impact seminar.','Agreed with you'],['Placement bootcamp','Multi-day intensive before placement season.','Agreed with you'],['Semester program','Weekly sessions across the semester.','Agreed with you']],
   out:[['Better placement results','Students ready for real interviews.'],['Confident students','Comfortable in GDs and panels.'],['Industry-ready skills','Communication recruiters look for.'],['Clear reports','Student-wise feedback for the college.']] },
 { s:'train-the-trainer', org:true, n:'Train-the-Trainer', tag:'For educators', short:'Coaching for teachers and soft-skills trainers — teach spoken English and confidence the way Sufi does.',
   h1:'Train the people<br>who train others.', intro:'A program for teachers, tutors and soft-skills trainers to deliver engaging, practice-first English and communication classes.',
   who:[['School & college teachers','Make English classes interactive.'],['Soft-skills trainers','Sharpen delivery and methods.'],['Tutors starting out','Build confidence to teach and grow.'],['Institutes','Upskill their teaching team.']],
   topics:[['Practice-first teaching','Get students speaking from minute one.'],['Lesson design','Plan engaging, level-based sessions.'],['Handling shy learners','Create a judgement-free space.'],['Giving feedback','Correct without discouraging.'],['Online class delivery','Engage learners on Zoom and Meet.'],['Your own delivery','Voice, presence and classroom confidence.']],
-  formats:[['Workshop','A focused one-day training.','[X] hours'],['Certification program','Multi-week training with practice teaching.','[X] weeks'],['Mentorship','Ongoing 1-on-1 guidance for trainers.','Flexible']],
+  formats:[['Workshop','A focused one-day training.','Agreed with you'],['Certification program','Multi-week training with practice teaching.','Agreed with you'],['Mentorship','Ongoing 1-on-1 guidance for trainers.','Agreed with you']],
   out:[['More engaging classes','Students speak more.'],['Confident delivery','Teach with presence.'],['Ready-to-use methods','Activities and lesson plans.'],['Certificate on completion','Issued when you finish the program.']] }
 ];
 const ALL = P.concat(O);
@@ -545,7 +545,7 @@ return `
 <span class="tag">Best value</span>
 <h3 style="font-size:30px">Live Group Batch</h3>
 <p class="price">Even lighter <small>on your pocket</small></p>
-<ul class="ticks"><li>Small batches of [X] learners</li><li>Morning and evening batches</li><li>Practise real conversations with peers</li><li>Group discussions and speaking games</li><li>Learn with people at your level</li></ul>
+<ul class="ticks"><li>Small batches of 6 learners</li><li>Morning and evening batches</li><li>Practise real conversations with peers</li><li>Group discussions and speaking games</li><li>Learn with people at your level</li></ul>
 <a class="btn btn-line" style="margin-top:14px" href="#/contact">Join next batch</a>
 </div></div>
 <div class="tbl"><table>
@@ -555,7 +555,7 @@ return `
 <tr><td>Personal learning plan</td><td>Yes</td><td>Level-based</td></tr>
 <tr><td>Choose your own timing</td><td>Yes</td><td>Fixed batch slots</td></tr>
 <tr><td>Speaking time per class</td><td>Maximum</td><td>Shared with group</td></tr>
-<tr><td>Mock interviews</td><td>Unlimited</td><td>[X] per month</td></tr>
+<tr><td>Mock interviews</td><td>Unlimited</td><td>Included in every batch</td></tr>
 <tr><td>Peer practice &amp; GDs</td><td>—</td><td>Yes</td></tr>
 <tr><td>Fees</td><td>Personal quote on your demo</td><td>Lower than 1-on-1</td></tr>
 </tbody></table></div>
@@ -757,8 +757,8 @@ return `
 <div class="grid g3">${p.topics.map((t,i)=>`<div class="card"><p class="step-n" style="width:40px;height:40px;font-size:17px">${i+1}</p><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div>
 </div></section>
 <section><div class="wrap">
-<div class="center"><h2 class="h2">Formats</h2></div>
-<div class="grid g3">${p.formats.map((f,i)=>`<div class="card${i===1?' inv':''}" style="padding:32px">${i===1?'<span class="tag">Most chosen</span>':''}<h3 style="font-size:24px">${f[0]}</h3><p>${f[1]}</p><p style="font-weight:600;${i===1?'color:#fff':'color:var(--ink)'}">Duration: ${f[2]}</p></div>`).join('')}</div>
+<div class="center"><h2 class="h2">Formats</h2><p class="lead">Length, schedule and depth are agreed with you — every format is shaped around your team.</p></div>
+<div class="grid g3">${p.formats.map((f,i)=>`<div class="card${i===1?' inv':''}" style="padding:32px">${i===1?'<span class="tag">Most chosen</span>':''}<h3 style="font-size:24px">${f[0]}</h3><p>${f[1]}</p>${f[2] && f[2] !== 'Agreed with you' ? `<p style="font-weight:600;${i===1?'color:#fff':'color:var(--ink)'}">Duration: ${f[2]}</p>` : ''}</div>`).join('')}</div>
 </div></section>
 <section class="white"><div class="wrap">
 <div class="center"><h2 class="h2">What your organisation gets</h2></div>
