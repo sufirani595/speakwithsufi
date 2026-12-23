@@ -5,138 +5,109 @@ interview prep, public speaking, confidence, corporate/campus training).
 
 ## Stack
 
-Single-file static site. No build step, no dependencies, no server code.
+The source is one self-contained HTML file. The build turns it into 30 static
+pages so that search engines and people with slow connections get real HTML,
+not an empty shell waiting for JavaScript.
 
 ```
-index.html          everything: markup, CSS, and a small hash-router SPA
-robots.txt          crawl rules (AI crawlers explicitly allowed)
-sitemap.xml         generated — see tools/build-sitemap.mjs
-site.webmanifest    PWA/install metadata
-tools/              build-sitemap.mjs
-assets/img/         og-cover.svg (source for the social card)
-assets/icons/       app icons (to be added)
-.archive/           earlier downloads, git-ignored, safe to delete
+index.html              everything: markup, CSS, and the SPA router
+robots.txt              crawl rules (AI crawlers explicitly allowed)
+sitemap.xml             generated — 19 canonical URLs
+site.webmanifest        PWA metadata
+vercel.json             hosting config: clean URLs, caching, redirects
+LAUNCH.md               the pre-launch checklist and what is still open
+tools/build.mjs         prerenders every route into dist/
+tools/build-sitemap.mjs regenerates sitemap.xml
+tools/sw-template.js    service worker source (hashes injected at build time)
+tools/serve.py          local dev server: no caching, SPA fallback
+tools/test.mjs          test suite (needs: npm i -D jsdom)
+assets/img/             logo variants, Sufi's photo, OG cover source
+dist/                   build output — git-ignored, regenerate with the build
 ```
 
-## Run locally
+## Running it locally
 
-```sh
-python -m http.server 8000     # then open http://localhost:8000
+```bash
+python tools/serve.py 8000          # http://localhost:8000
+python tools/serve.py 8000 lan      # also reachable from your phone on the same WiFi
 ```
 
-`file://` also works — the router is hash-based, so there are no server-side
-routes to configure.
+Use this rather than `python -m http.server`: routes are real paths now, so a
+deep link like `/programs` needs the SPA fallback this server provides, and it
+sends `Cache-Control: no-store` so a plain refresh always shows your edits.
 
-## Architecture
+Opening `index.html` directly off disk no longer works — real paths need a
+server. That is the trade-off for being indexable.
 
-All content lives in JS data arrays near the top of the `<script>` block:
+## Building
 
-| Const | What it holds |
+```bash
+node tools/build.mjs            # -> dist/, 30 pages + 404
+node tools/build-sitemap.mjs    # -> sitemap.xml
+node tools/test.mjs             # needs jsdom
+```
+
+The build does three things worth knowing about:
+
+1. **Prerenders every route.** The page functions are pure string builders, so
+   the build imports the part of the script above `route()` and calls them
+   directly — no headless browser needed.
+2. **Extracts CSS and JS once.** Each page drops from ~115 KB to ~30 KB and the
+   shared files are content-hashed, so they cache forever and are fetched once
+   across the whole site.
+3. **Generates the service worker** with those hashes baked in, so a new build
+   automatically invalidates the old cache.
+
+## How the site is wired
+
+All content lives in arrays at the top of the `<script>`:
+
+| Array | What it drives |
 |---|---|
-| `P`   | 8 individual programs (slug, name, hero, modules, outcomes) |
-| `O`   | 3 organisation programs (topics, formats, outcomes) |
-| `AUD` | 8 audience chips for the homepage "I am a…" selector |
-| `faqs` | FAQ question/answer pairs |
-| `quotes` | Testimonial attributions |
+| `P` | the 8 individual programs |
+| `O` | the 3 organisation programs |
+| `AUD` | audience chips on the homepage |
+| `faqs` | FAQ page **and** the `FAQPage` structured data |
+| `quotes` | testimonials — sections hide themselves when it is empty |
+| `clients` | the "Trusted by" wall — hidden while empty |
 
-`route()` reads `location.hash`, picks a page function (`home`, `programs`,
-`program`, `pricing`, `about`, `results`, `faq`, `contact`, `orgs`,
-`orgProgram`, `notFound`), writes HTML into `#app`, updates title/description/
-canonical/OG tags, then `bind()` wires up the interactive parts.
+`route()` reads `location.pathname`, picks a page function, and sets the title,
+description, canonical and Open Graph tags. Internal links are plain `<a href="/...">`;
+a single click handler intercepts same-origin navigation and calls `route()`.
+Old `#/path` links still work — they are rewritten to real paths on load.
 
-Routes: `#/`, `#/programs`, `#/program/<slug>`, `#/organisations`,
-`#/pricing`, `#/about`, `#/results`, `#/faq`, `#/contact`, `#/contact/<slug>`.
-Anything else renders the 404 page and is served `noindex`.
+`schemaJSON()` builds the JSON-LD from the same arrays the page renders from, so
+structured data cannot drift from what visitors see. A `filled()` guard stops any
+unfinished `[bracketed]` text reaching Google.
 
-Neither form POSTs anywhere — both compose a prefilled message and open
-`wa.me/917667735034`. The number is the `WA` const; change it in one place.
+### Adding a testimonial
 
-### Structured data
+Append to `quotes`. Nothing else to touch:
 
-A single JSON-LD `@graph` is built at runtime from the same arrays
-(`EducationalOrganization` + `LocalBusiness`, `WebSite`, a `Course` per
-program, and `FAQPage`). **FAQs and outcomes whose text still contains an
-unfilled `[placeholder]` are filtered out**, so nothing like
-"[Yes / No — confirm with Sufi]" is ever published as a real answer. Fill the
-placeholders in and those entries appear in the schema automatically.
-
-### Regenerating the sitemap
-
-```sh
-node tools/build-sitemap.mjs --hash    # current: 1 URL (see caveat)
-node tools/build-sitemap.mjs           # after moving to real paths: 19 URLs
+```js
+{ q: 'what the student said', name: 'Their name', role: 'Context, city' }
 ```
 
-## Known limitation: hash routing caps SEO at one page
+### Adding a client to "Trusted by"
 
-Search engines discard the `#fragment` of a URL, so `#/programs`,
-`#/program/spoken-english` and every other route collapse into the single
-URL `https://speakwithsufi.com/`. Consequences:
+Append to `clients`. The section appears automatically once it is non-empty.
 
-- Only the homepage can rank or be indexed. The 11 program pages cannot.
-- A sitemap of hash URLs is ignored, which is why `--hash` emits only `/`.
-- Shared links still work fine for humans; this is purely a crawler issue.
+## Deploying
 
-Fixing it means switching the router to the History API with real paths and
-adding a host rewrite (`_redirects` on Netlify, `vercel.json`, or `.htaccess`)
-so deep links serve `index.html`. The sitemap generator is already set up for
-that. Worth doing before any serious SEO push.
+Vercel, with `dist` as the output directory. `vercel.json` sets `cleanUrls`,
+long immutable caching for hashed assets, must-revalidate for HTML, security
+headers, and redirects for likely-mistyped URLs (`/courses`, `/book`, `/demo`…).
 
-## Content still to fill in
+## Before you go live
 
-Placeholders are written in `[square brackets]` so they're greppable:
+See `LAUNCH.md`. Still open: Google Analytics ID (`GA_ID` in index.html),
+Search Console verification (the empty `google-site-verification` meta tag),
+app icon PNGs, the OG cover JPG export, and a privacy policy.
 
-```sh
-grep -no '\[₹ PRICE\]\|\[X\]\|\[X\.X\]\|\[DATE\]' index.html
-```
+## Colour contrast
 
-- **Numbers** — `[X]` ×23 (program durations, students trained, interviews
-  cracked, batch size, mock-interview counts, workshop hours), `[X.X]` rating
-- **Pricing** — `[₹ PRICE]` ×7, `[DATE]` for next batch start
-- **Policies** — class app (`[Zoom / Google Meet]`), kids age range,
-  certificate yes/no, missed-class policy, class hours, reply time,
-  proposal turnaround, non-India timings
-- **About page** — Sufi's story (3 paragraphs), 3 qualification cards
-- **Testimonials** — 6 placeholder quotes with `[Name]` and role
-- **Images** — Sufi's portrait (1:1) and photo (4:5), 4 Instagram reels
-  (9:16), 4 student-employer logos, 4 "trusted by" org logos
+Every colour pair in use passes WCAG AA. The two tightest have little headroom,
+so check them if you change the palette:
 
-### Images referenced but not yet present
-
-| Path | Needed for | Size |
-|---|---|---|
-| `assets/img/og-cover.jpg` | social share card | 1200×630 |
-| `assets/icons/apple-touch-icon.png` | iOS home screen | 180×180 |
-| `assets/icons/icon-192.png` | manifest | 192×192 |
-| `assets/icons/icon-512.png` | manifest | 512×512 |
-| `assets/icons/icon-512-maskable.png` | manifest (safe-zone padded) | 512×512 |
-
-`assets/img/og-cover.svg` is the design source for the first one — export it
-to JPG at 1200×630. Missing images degrade gracefully (no broken `<img>`
-appears on the page), but social previews will have no picture until the JPG
-exists. The browser tab favicon is an inline SVG and already works.
-
-## Accessibility notes
-
-Implemented: skip link, visible `:focus-visible` rings, `aria-current` on the
-active nav item, `role="tablist"`/`tab`/`tabpanel` on the module stepper with
-arrow-key roving focus, `role="radiogroup"` on both segmented controls,
-`aria-pressed` toggle buttons for the audience chips, `aria-expanded` +
-Escape-to-close + click-outside on the mobile menu, a polite live region
-announcing route changes, inline form errors tied by `aria-describedby`, and
-`prefers-reduced-motion` support.
-
-Colour contrast: all 19 foreground/background pairs actually used in the
-markup pass WCAG AA for normal text. Tightest are `--acc-t` on `--ink`
-(4.64:1, nav hover) and `--lav` on `--ink2` (4.99:1, fact labels) — both have
-little headroom, so darken the backgrounds rather than lightening those two if
-the palette is ever adjusted.
-
-Not yet verified: real screen-reader testing (NVDA/VoiceOver) and keyboard
-testing in a real browser — the ARIA wiring above is verified by a headless
-DOM test, which is not the same thing.
-
-## Contact / links referenced in the site
-
-WhatsApp +91 76677 35034 · [@eng_coach_sufi](https://www.instagram.com/eng_coach_sufi/)
-· [LinkedIn](https://www.linkedin.com/in/sufi-rani-1343992b3) · hello@speakwithsufi.com
+- `--acc-t` on `--ink` — 4.64:1
+- `--lav` on `--ink2` — 4.99:1

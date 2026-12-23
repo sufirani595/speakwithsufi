@@ -10,6 +10,11 @@
 <meta name="author" content="Sufi Rani">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 
+<!-- Google Search Console: paste the content value from the HTML tag method.
+     Until then this line does nothing. Verifying by DNS TXT record instead is
+     also fine, in which case delete this line. -->
+<meta name="google-site-verification" content="">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SpeakWithSufi">
 <meta property="og:locale" content="en_IN">
@@ -31,12 +36,17 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Fonts load without blocking the first paint: the stylesheet is fetched at
+     high priority but applied once ready, so text shows immediately in the
+     fallback face and swaps in. noscript keeps it working with JS disabled. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{--ink:#0F4C5C;--ink2:#155E6E;--ink3:#0A3540;--amber:#FF7A59;--acc-t:#FF9B80;--on-acc:#0B2E36;--bg:#F7F5F0;--line:#E2E0D8;--muted:#4B5B60;--body:#2F3E43;--soft:#E3F1EF;--lav:#B9DCD6;--lav2:#DCEFEC}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Inter,'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;line-height:1.1}
 p{margin:0}
 a{color:var(--ink)}a:hover{color:#0A6B7D}
@@ -153,6 +163,11 @@ footer a{color:var(--lav);text-decoration:none}footer a:hover{color:var(--acc-t)
 .crumb{font-size:15px;color:var(--lav2);text-decoration:none}
 .crumb:hover{color:var(--acc-t)}
 
+/* portraits: square, capped, and never taller than the viewport */
+.portrait{flex:0 1 var(--cap,380px);width:100%;max-width:var(--cap,380px);max-height:var(--cap,380px);
+ height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:24px;display:block}
+@media(max-width:760px){.portrait{margin:0 auto}}
+
 /* a11y: visible keyboard focus everywhere */
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
 .dark :focus-visible,header :focus-visible{outline-color:var(--acc-t)}
@@ -204,18 +219,18 @@ form.book [aria-invalid="true"]{border-color:#B4442A}
 
 <header>
 <div class="wrap nav">
-<a class="logo" href="#/" aria-label="SpeakWithSufi — home"><img src="assets/img/logo-light.png" width="900" height="300" alt="SpeakWithSufi"></a>
+<a class="logo" href="/" aria-label="SpeakWithSufi — home"><img src="assets/img/logo-light.png" width="900" height="300" alt="SpeakWithSufi" fetchpriority="high" decoding="async"></a>
 <nav class="links" id="links" aria-label="Main">
-<a href="#/" data-r="">Home</a>
-<a href="#/programs" data-r="programs">Programs</a>
-<a href="#/organisations" data-r="organisations">For Organisations</a>
-<a href="#/pricing" data-r="pricing">1-on-1 &amp; Batches</a>
-<a href="#/about" data-r="about">About Sufi</a>
-<a href="#/results" data-r="results">Results</a>
-<a href="#/faq" data-r="faq">FAQ</a>
-<a href="#/contact" data-r="contact">Contact</a>
+<a href="/" data-r="">Home</a>
+<a href="/programs" data-r="programs">Programs</a>
+<a href="/organisations" data-r="organisations">For Organisations</a>
+<a href="/pricing" data-r="pricing">1-on-1 &amp; Batches</a>
+<a href="/about" data-r="about">About Sufi</a>
+<a href="/results" data-r="results">Results</a>
+<a href="/faq" data-r="faq">FAQ</a>
+<a href="/contact" data-r="contact">Contact</a>
 </nav>
-<a class="btn btn-amber top" href="#/contact" style="min-height:44px;padding:11px 22px;font-size:15px">Book free demo</a>
+<a class="btn btn-amber top" href="/contact" style="min-height:44px;padding:11px 22px;font-size:15px">Book free demo</a>
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div>
 </header>
@@ -227,27 +242,32 @@ form.book [aria-invalid="true"]{border-color:#B4442A}
 <div class="wrap">
 <div class="fgrid">
 <div>
-<a class="logo flogo" href="#/" aria-label="SpeakWithSufi — home"><img src="assets/img/logo-light.png" width="900" height="300" alt="SpeakWithSufi"></a>
+<a class="logo flogo" href="/" aria-label="SpeakWithSufi — home"><img src="assets/img/logo-light.png" width="900" height="300" alt="SpeakWithSufi" loading="lazy" decoding="async"></a>
 <p style="margin-top:12px;max-width:260px">Speak English without fear. Live online coaching by Sufi Rani — 1-on-1 and small batches.</p>
 </div>
 <nav aria-label="Programs for individuals"><h4>For individuals</h4><ul id="fprog"></ul></nav>
 <nav aria-label="Programs for organisations"><h4>For organisations</h4><ul id="forg"></ul></nav>
 <nav aria-label="Explore"><h4>Explore</h4><ul>
-<li><a href="#/pricing">1-on-1 &amp; Batches</a></li><li><a href="#/about">About Sufi</a></li><li><a href="#/results">Results</a></li><li><a href="#/faq">FAQ</a></li><li><a href="#/contact">Book free demo</a></li></ul></nav>
+<li><a href="/pricing">1-on-1 &amp; Batches</a></li><li><a href="/about">About Sufi</a></li><li><a href="/results">Results</a></li><li><a href="/faq">FAQ</a></li><li><a href="/contact">Book free demo</a></li></ul></nav>
 <div><h4>Connect</h4><ul>
-<li><a href="https://wa.me/917667735034" target="_blank" rel="noopener">WhatsApp: +91 76677 35034</a></li>
-<li><a href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">Instagram: @eng_coach_sufi</a></li>
+<li><a href="https://wa.me/916201417378" target="_blank" rel="noopener">WhatsApp: +91 62014 17378</a></li>
 <li><a href="https://www.linkedin.com/in/sufi-rani-1343992b3" target="_blank" rel="noopener">LinkedIn</a></li>
-<li><a href="mailto:hello@speakwithsufi.com">hello@speakwithsufi.com</a></li></ul></div>
+<li><a href="mailto:sufirani595@gmail.com">sufirani595@gmail.com</a></li></ul></div>
 </div>
 <p style="margin-top:40px;border-top:1px solid var(--ink2);padding-top:20px">© 2026 SpeakWithSufi · speakwithsufi.com</p>
 </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/917667735034?text=Hi%20Sufi%2C%20I%20want%20to%20know%20about%20your%20English%20classes" target="_blank" rel="noopener" aria-label="Chat with Sufi on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+<a class="wa-float" href="https://wa.me/916201417378?text=Hi%20Sufi%2C%20I%20want%20to%20know%20about%20your%20English%20classes" target="_blank" rel="noopener" aria-label="Chat with Sufi on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
 
 <script>
-const WA = '917667735034';
+const WA = '916201417378';
+const SITE = 'https://speakwithsufi.com/';
+
+/* Google Analytics 4. Put your Measurement ID here (looks like G-XXXXXXXXXX)
+   and analytics starts working; leave it empty and no tracking script loads
+   at all, which keeps the site fast and avoids needing a cookie banner. */
+const GA_ID = '';
 const wa = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
 
 const P = [
@@ -371,12 +391,12 @@ const AUD = [
 ['hr','HR / Company','Train your team to communicate better.','Customised communication and confidence training for employees, delivered live online.',['corporate-training']]
 ];
 
-const orgCard = p => `<div class="card" style="background:var(--ink2);border-color:var(--ink2);color:#fff"><span class="tag" style="background:var(--amber);color:var(--on-acc)">${p.tag}</span><h3>${p.n}</h3><p style="color:var(--lav2)">${p.short}</p><a class="more" style="color:var(--acc-t)" href="#/program/${p.s}">See details →</a></div>`;
-const orgBlock = () => `<section class="dark"><div class="wrap"><p class="eyebrow">For organisations</p><h2 class="h2" style="margin-top:8px">Training for teams, colleges &amp; educators</h2><p class="lead">Customised, live programs for companies, colleges and institutes.</p><div class="grid g3">${O.map(orgCard).join('')}</div><div class="row" style="margin-top:32px"><a class="btn btn-amber" href="#/organisations">Explore training for organisations</a></div></div></section>`;
-const progCard = p => `<div class="card inv prog"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="#/program/${p.s}">See full program →</a></div>`;
+const orgCard = p => `<div class="card" style="background:var(--ink2);border-color:var(--ink2);color:#fff"><span class="tag" style="background:var(--amber);color:var(--on-acc)">${p.tag}</span><h3>${p.n}</h3><p style="color:var(--lav2)">${p.short}</p><a class="more" style="color:var(--acc-t)" href="/program/${p.s}">See details →</a></div>`;
+const orgBlock = () => `<section class="dark"><div class="wrap"><p class="eyebrow">For organisations</p><h2 class="h2" style="margin-top:8px">Training for teams, colleges &amp; educators</h2><p class="lead">Customised, live programs for companies, colleges and institutes.</p><div class="grid g3">${O.map(orgCard).join('')}</div><div class="row" style="margin-top:32px"><a class="btn btn-amber" href="/organisations">Explore training for organisations</a></div></div></section>`;
+const progCard = p => `<div class="card inv prog"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="/program/${p.s}">See full program →</a></div>`;
 const cta = (t='Your first class is free.', s='Book a free demo and assessment call with Sufi — no pressure, just a friendly chat about your goals.') => `
 <section class="dark"><div class="wrap center"><h2 class="h2">${t}</h2><p class="lead">${s}</p>
-<div class="row" style="justify-content:center;margin-top:28px"><a class="btn btn-amber" href="#/contact">Book free demo</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to know about your English classes')}" target="_blank" rel="noopener">WhatsApp Sufi</a></div></div></section>`;
+<div class="row" style="justify-content:center;margin-top:28px"><a class="btn btn-amber" href="/contact">Book free demo</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to know about your English classes')}" target="_blank" rel="noopener">WhatsApp Sufi</a></div></div></section>`;
 const faqs = [
 ['Are classes live or recorded?','All classes are 100% live and online, so you practise speaking in real time with Sufi.'],
 ['I’m a complete beginner. Can I join?','Yes. Classes are in Hindi + English medium, and the free demo places you at the right level.'],
@@ -384,7 +404,7 @@ const faqs = [
 ['Which app are classes on?','Zoom or Google Meet — Sufi picks whichever suits your class and sends you the link before it starts. You only need a phone or laptop and internet, and she will walk you through joining the first time.'],
 ['I live outside India. Can I join?','Yes — classes are online, so you can join from anywhere. Sufi teaches Mon–Fri, 7 AM – 10 PM IST, which suits the Gulf well: an evening slot in India is late afternoon or early evening in the UAE, Saudi Arabia and Qatar. Message Sufi with your city and she will find a slot that works for you.'],
 ['What are the fees and timings?','Fees depend on the program you pick and whether you choose 1-on-1 or a batch, so Sufi agrees them with you on your free demo call — batches cost less than 1-on-1, and there is no joining fee. Morning and evening slots are available.'],
-['Do you train companies and colleges?','Yes — Sufi runs customised corporate training, campus placement workshops and train-the-trainer programs. <a href="#/organisations">Request a proposal</a>.'],
+['Do you train companies and colleges?','Yes — Sufi runs customised corporate training, campus placement workshops and train-the-trainer programs. <a href="/organisations">Request a proposal</a>.'],
 ['What age are the kids & teens classes for?','Ages 8 to 17, grouped by age and level so every child practises with others at a similar stage.'],
 ['Will I get a certificate?','Yes — you get a course completion certificate when you finish your program, which you can add to your LinkedIn profile or your CV.'],
 ['What if I miss a class?','You can reschedule up to 3 sessions during your program. Just message Sufi on WhatsApp as early as you can and she will fit them back into your plan.']
@@ -420,7 +440,7 @@ return `
 <h1 style="margin-top:20px">Speak English<br>without fear.</h1>
 <p class="hin">Whether it’s an interview or a stage — you’ll be ready.</p>
 <p class="lead" style="color:var(--lav2)">Sufi helps students, job seekers, professionals, homemakers, kids — and entire teams — speak fluent English, crack interviews and face any audience with confidence.</p>
-<div class="row" style="margin-top:30px"><a class="btn btn-amber" href="#/contact">Book a free demo class</a><a class="btn btn-line" href="#/programs">Explore programs</a></div>
+<div class="row" style="margin-top:30px"><a class="btn btn-amber" href="/contact">Book a free demo class</a><a class="btn btn-line" href="/programs">Explore programs</a></div>
 <div class="stats"><div class="stat"><b>500+</b><span>learners trained</span></div><div class="stat"><b>800+</b><span>sessions delivered</span></div><div class="stat"><b>4.9★</b><span>average rating</span></div></div>
 </div>
 <div class="aud">
@@ -458,24 +478,24 @@ ${orgBlock()}
 </div></div></section>
 
 <section class="white"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<img src="assets/img/sufi.jpg" width="1076" height="1104" alt="Sufi Rani, English and communication coach, at her desk during an online class" style="flex:1 1 340px;max-width:440px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:24px">
+<img src="assets/img/sufi.jpg" width="1076" height="1104" alt="Sufi Rani, English and communication coach, at her desk during an online class" class="portrait" style="--cap:380px" loading="lazy" decoding="async">
 <div style="flex:1 1 480px;min-width:0">
 <p class="eyebrow">Meet your coach</p><h2 class="h2" style="margin-top:8px">Hi, I’m Sufi Rani.</h2>
 <p style="margin-top:18px;font-size:18px;color:var(--body)">I wasn’t always confident in English. I had thoughts in my mind, but I was scared to express them — so I stayed quiet. Then I started learning, started practising, started making mistakes, and slowly English stopped being something I was afraid of. It became a tool that helped me express myself. Now I help other people get there faster than I did.</p>
 <p style="margin-top:16px;font-size:18px;color:var(--body)">My mission is simple: no one should lose a job, a stage or a chance just because they were too nervous to speak.</p>
-<div class="row" style="margin-top:26px"><a class="btn btn-ink" href="#/about">Read Sufi’s story</a><a class="btn btn-line" href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">@eng_coach_sufi</a></div>
+<div class="row" style="margin-top:26px"><a class="btn btn-ink" href="/about">Read Sufi’s story</a><a class="btn btn-line" href="/contact">Book a free demo</a></div>
 </div></div></section>
 
 ${hasQuotes() ? `<section><div class="wrap">
 <div class="center"><h2 class="h2">Real students. Real results.</h2></div>
 <div class="grid g3">${quoteHTML(3)}</div>
-<div class="center" style="margin-top:32px"><a class="btn btn-ink" href="#/results">See all results</a></div>
+<div class="center" style="margin-top:32px"><a class="btn btn-ink" href="/results">See all results</a></div>
 </div></section>` : ''}
 
 <section class="white"><div class="wrap" style="max-width:860px">
 <div class="center"><h2 class="h2">Questions</h2></div>
 <div style="display:flex;flex-direction:column;gap:12px;margin-top:36px">${faqHTML(faqs.slice(0,4))}</div>
-<div class="center" style="margin-top:28px"><a href="#/faq" style="font-weight:600">See all questions →</a></div>
+<div class="center" style="margin-top:28px"><a href="/faq" style="font-weight:600">See all questions →</a></div>
 </div></section>
 ${cta()}`;
 }
@@ -490,7 +510,7 @@ return `
 ${orgBlock()}
 <section class="white"><div class="wrap">
 <div class="center"><h2 class="h2">Not sure where to start?</h2><p class="lead">Here’s what most learners choose.</p></div>
-<div class="grid g3">${AUD.map(a=>`<div class="card"><h3>${a[1]}</h3><p>${a[3]}</p><p style="color:var(--ink);font-weight:600">${a[4].map(s=>`<a href="#/program/${s}">${byS[s].n}</a>`).join(' + ')}</p></div>`).join('')}</div>
+<div class="grid g3">${AUD.map(a=>`<div class="card"><h3>${a[1]}</h3><p>${a[3]}</p><p style="color:var(--ink);font-weight:600">${a[4].map(s=>`<a href="/program/${s}">${byS[s].n}</a>`).join(' + ')}</p></div>`).join('')}</div>
 </div></section>
 ${cta()}`;
 }
@@ -498,13 +518,13 @@ ${cta()}`;
 function program(p){
 return `
 <section class="dark page-hero"><div class="wrap">
-<a class="crumb" href="#/programs">← All programs</a>
+<a class="crumb" href="/programs">← All programs</a>
 <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end;margin-top:22px">
 <div style="flex:1 1 600px;min-width:0">
 <p class="eyebrow">Program · ${p.n}</p>
 <h1>${p.h1}</h1>
 <p class="lead">${p.intro}</p>
-<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#/contact/${p.s}">Book free demo</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to know more about the '+p.n+' program')}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="/contact/${p.s}">Book free demo</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to know more about the '+p.n+' program')}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
 </div>
 <div class="facts">
 <div class="fact"><span>Typical duration</span><b>${p.dur}</b></div>
@@ -566,14 +586,14 @@ return `
 <h3 style="font-size:30px">1-on-1 Personal Coaching</h3>
 <p class="price">Affordable <small>monthly plans</small></p>
 <ul class="ticks"><li>Personal plan built around your goal</li><li>Flexible timings — you choose the slot</li><li>Full attention on your speaking and fear points</li><li>Mock interviews and progress reports</li><li>Direct WhatsApp support from Sufi</li></ul>
-<a class="btn btn-ink" style="margin-top:14px" href="#/contact">Book 1-on-1 demo</a>
+<a class="btn btn-ink" style="margin-top:14px" href="/contact">Book 1-on-1 demo</a>
 </div>
 <div class="card" style="padding:40px">
 <span class="tag">Best value</span>
 <h3 style="font-size:30px">Live Group Batch</h3>
 <p class="price">Even lighter <small>on your pocket</small></p>
 <ul class="ticks"><li>Small batches of 6 learners</li><li>Morning and evening batches</li><li>Practise real conversations with peers</li><li>Group discussions and speaking games</li><li>Learn with people at your level</li></ul>
-<a class="btn btn-line" style="margin-top:14px" href="#/contact">Join next batch</a>
+<a class="btn btn-line" style="margin-top:14px" href="/contact">Join next batch</a>
 </div></div>
 <div class="tbl"><table>
 <thead><tr><th>Feature</th><th>1-on-1</th><th>Group Batch</th></tr></thead>
@@ -600,9 +620,9 @@ return `
 <div style="flex:1 1 520px;min-width:0">
 <p class="eyebrow">About Sufi</p><h1>Hi, I’m Sufi Rani.</h1>
 <p class="lead">English coach, interview mentor and confidence builder. I help people find their voice — in English, and without fear.</p>
-<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#/contact">Book a free demo with me</a></div>
+<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="/contact">Book a free demo with me</a></div>
 </div>
-<img src="assets/img/sufi.jpg" width="1076" height="1104" alt="Sufi Rani, English and communication coach, at her desk during an online class" style="flex:1 1 340px;max-width:420px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:24px">
+<img src="assets/img/sufi.jpg" width="1076" height="1104" alt="Sufi Rani, English and communication coach, at her desk during an online class" class="portrait" style="--cap:360px" fetchpriority="high" decoding="async">
 </div></section>
 <section><div class="wrap" style="max-width:860px">
 <p class="eyebrow">My story</p>
@@ -639,7 +659,7 @@ return `
 <div class="card"><h3>Spoken English &amp; Communication Trainer</h3><p>Live online 1-on-1 coaching and small-group batches.</p></div>
 <div class="card"><h3>Public Speaking &amp; Conversational Skills</h3><p>Specialist focus alongside everyday spoken English.</p></div>
 </div>
-<div class="row" style="justify-content:center;margin-top:32px"><a class="btn btn-line" href="https://www.linkedin.com/in/sufi-rani-1343992b3" target="_blank" rel="noopener">View LinkedIn</a><a class="btn btn-line" href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">Follow @eng_coach_sufi</a></div>
+<div class="row" style="justify-content:center;margin-top:32px"><a class="btn btn-line" href="https://www.linkedin.com/in/sufi-rani-1343992b3" target="_blank" rel="noopener">View LinkedIn</a></div>
 </div></section>
 ${cta()}`;
 }
@@ -654,10 +674,6 @@ return `
 ${hasQuotes() ? `<section><div class="wrap">
 <div class="grid g3" style="margin-top:0">${quoteHTML(6)}</div>
 </div></section>` : ''}
-<section class="white"><div class="wrap">
-<div class="center"><h2 class="h2">See the classes in action</h2><p class="lead">Student stories, speaking tips and class moments — posted regularly on Instagram.</p>
-<div class="row" style="justify-content:center;margin-top:28px"><a class="btn btn-ink" href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener">Follow @eng_coach_sufi</a></div></div>
-</div></section>
 ${cta('Your success story starts here.')}`;
 }
 
@@ -682,9 +698,8 @@ return `
 <p class="eyebrow">Book free demo</p><h1>Your first class<br>is free.</h1>
 <p class="lead">Fill this in and WhatsApp opens with your message ready — Sufi replies personally.</p>
 <div style="margin-top:32px;display:flex;flex-direction:column;gap:14px;font-size:16px">
-<p><span style="color:var(--lav)">WhatsApp / Call:</span> <a href="https://wa.me/917667735034" target="_blank" rel="noopener" style="color:var(--acc-t);font-weight:600">+91 76677 35034</a></p>
-<p><span style="color:var(--lav)">Instagram:</span> <a href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener" style="color:var(--acc-t);font-weight:600">@eng_coach_sufi</a></p>
-<p><span style="color:var(--lav)">Email:</span> <a href="mailto:hello@speakwithsufi.com" style="color:var(--acc-t);font-weight:600">hello@speakwithsufi.com</a></p>
+<p><span style="color:var(--lav)">WhatsApp / Call:</span> <a href="https://wa.me/916201417378" target="_blank" rel="noopener" style="color:var(--acc-t);font-weight:600">+91 62014 17378</a></p>
+<p><span style="color:var(--lav)">Email:</span> <a href="mailto:sufirani595@gmail.com" style="color:var(--acc-t);font-weight:600">sufirani595@gmail.com</a></p>
 <p><span style="color:var(--lav)">Class hours:</span> Mon–Fri, 7 AM – 10 PM<br><span style="color:var(--lav);font-size:14px">Your slot depends on the batch you choose.</span></p>
 </div>
 </div>
@@ -692,7 +707,7 @@ return `
 <label>Your name<input id="f-name" type="text" required autocomplete="name"></label>
 <label>I am a<select id="f-who">${AUD.map(a=>`<option>${a[1]}</option>`).join('')}<option>Other</option></select></label>
 <label>I want help with<select id="f-goal">${P.map(x=>`<option value="${x.n}"${p&&p.s===x.s?' selected':''}>${x.n}</option>`).join('')}<option>Not sure — help me choose</option></select></label>
-<p style="font-size:14px;color:var(--muted)">Booking for a company or college? <a href="#/organisations">Request a training proposal →</a></p>
+<p style="font-size:14px;color:var(--muted)">Booking for a company or college? <a href="/organisations">Request a training proposal →</a></p>
 <div><p style="font-weight:500;font-size:15px;margin-bottom:6px">Class type</p><div class="seg" id="f-mode"><button type="button" class="on">1-on-1</button><button type="button">Group batch</button></div></div>
 <label>Preferred time<select id="f-time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></label>
 <label>Anything Sufi should know? (optional)<textarea id="f-msg" rows="3"></textarea></label>
@@ -719,7 +734,7 @@ return `<form class="book" id="prop">
 <label>Number of participants<select id="p-size"><option>Under 20</option><option>20–50</option><option>50–200</option><option>200+</option></select></label>
 <label>Goals or timeline (optional)<textarea id="p-msg" rows="3"></textarea></label>
 <button class="btn btn-amber" type="submit" style="margin-top:6px;font-size:17px">Send request on WhatsApp</button>
-<p style="font-size:14px;color:var(--muted)">Prefer email? <a href="mailto:hello@speakwithsufi.com?subject=Training%20proposal%20request">hello@speakwithsufi.com</a></p>
+<p style="font-size:14px;color:var(--muted)">Prefer email? <a href="mailto:sufirani595@gmail.com?subject=Training%20proposal%20request">sufirani595@gmail.com</a></p>
 </form>`;
 }
 
@@ -731,7 +746,7 @@ return `
 <div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#request">Request a proposal</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to discuss training for my organisation')}" target="_blank" rel="noopener">Talk on WhatsApp</a></div>
 </div></section>
 <section><div class="wrap">
-<div class="grid g3" style="margin-top:0">${O.map(p=>`<div class="card"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="#/program/${p.s}">See details →</a></div>`).join('')}</div>
+<div class="grid g3" style="margin-top:0">${O.map(p=>`<div class="card"><span class="tag">${p.tag}</span><h3>${p.n}</h3><p>${p.short}</p><a class="more" href="/program/${p.s}">See details →</a></div>`).join('')}</div>
 </div></section>
 <section class="white"><div class="wrap">
 <div class="center"><h2 class="h2">How we work with you</h2></div>
@@ -757,13 +772,13 @@ ${propForm(pre)}
 function orgProgram(p){
 return `
 <section class="dark page-hero"><div class="wrap">
-<a class="crumb" href="#/organisations">← For organisations</a>
+<a class="crumb" href="/organisations">← For organisations</a>
 <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end;margin-top:22px">
 <div style="flex:1 1 600px;min-width:0">
 <p class="eyebrow">${p.tag} · ${p.n}</p>
 <h1>${p.h1}</h1>
 <p class="lead">${p.intro}</p>
-<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="#/contact/${p.s}">Request a proposal</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to discuss '+p.n+' for my organisation')}" target="_blank" rel="noopener">Talk on WhatsApp</a></div>
+<div class="row" style="margin-top:28px"><a class="btn btn-amber" href="/contact/${p.s}">Request a proposal</a><a class="btn btn-line" href="${wa('Hi Sufi, I want to discuss '+p.n+' for my organisation')}" target="_blank" rel="noopener">Talk on WhatsApp</a></div>
 </div>
 <div class="facts">
 <div class="fact"><span>Delivery</span><b>Live online</b></div>
@@ -797,6 +812,39 @@ ${propForm(p.s)}
 </div></section>`;
 }
 
+/* ---------- structured data ---------- */
+function schemaJSON(){
+const ORG = SITE + '#org';
+const strip = t => t.replace(/<[^>]+>/g,'').trim();
+const filled = t => !/\[[^\]]+\]/.test(t);            // skip unanswered [placeholders]
+const node = [
+{ '@type':['EducationalOrganization','LocalBusiness'], '@id':ORG, name:'SpeakWithSufi',
+  alternateName:'Speak With Sufi', url:SITE,
+  description:'Live online coaching in spoken English, interview preparation, public speaking and confidence, by Sufi Rani.',
+  email:'sufirani595@gmail.com', telephone:'+91-62014-17378',
+  address:{'@type':'PostalAddress',addressLocality:'Chandigarh',addressRegion:'Chandigarh',addressCountry:'IN'},
+  areaServed:[{'@type':'Country',name:'India'},{'@type':'Country',name:'United Arab Emirates'},{'@type':'Country',name:'Saudi Arabia'},{'@type':'Country',name:'Qatar'}],
+  availableLanguage:['en','hi'],
+  founder:{'@type':'Person',name:'Sufi Rani',jobTitle:'Corporate Trainer & English Communication Coach',url:SITE+'about',sameAs:'https://www.linkedin.com/in/sufi-rani-1343992b3'},
+  sameAs:['https://www.linkedin.com/in/sufi-rani-1343992b3'],
+  contactPoint:{'@type':'ContactPoint',contactType:'admissions',telephone:'+91-62014-17378',email:'sufirani595@gmail.com',availableLanguage:['en','hi']} },
+{ '@type':'WebSite', '@id':SITE+'#site', url:SITE, name:'SpeakWithSufi', inLanguage:'en-IN', publisher:{'@id':ORG} }
+];
+ALL.forEach(p => node.push({
+'@type':'Course', '@id':SITE+'program/'+p.s, url:SITE+'program/'+p.s,
+name:p.n, description:p.short, inLanguage:['en','hi'],
+provider:{'@id':ORG}, educationalLevel:p.org ? 'Professional' : 'Beginner to Advanced',
+teaches:(p.out||[]).map(o=>o[0]).filter(filled),
+hasCourseInstance:{'@type':'CourseInstance',courseMode:'Online',
+  courseWorkload:'PT2H', instructor:{'@type':'Person',name:'Sufi Rani'}}
+}));
+const qa = faqs.filter(f => filled(f[1]));
+if (qa.length) node.push({ '@type':'FAQPage', '@id':SITE+'#faq', mainEntity: qa.map(f=>({
+'@type':'Question', name:strip(f[0]),
+acceptedAnswer:{'@type':'Answer',text:strip(f[1])} })) });
+return JSON.stringify({'@context':'https://schema.org','@graph':node});
+}
+
 /* ---------- 404 ---------- */
 function notFound(){
 return `
@@ -805,7 +853,7 @@ return `
 <b>404</b>
 <h1 style="font-size:clamp(30px,4.4vw,44px)">This page took a day off.</h1>
 <p class="lead" style="margin:0">The link may be old or mistyped — but every program is one tap away.</p>
-<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-amber" href="#/programs">Browse programs</a><a class="btn btn-line" href="#/">Go home</a></div>
+<div class="row" style="justify-content:center;margin-top:10px"><a class="btn btn-amber" href="/programs">Browse programs</a><a class="btn btn-line" href="/">Go home</a></div>
 </div></div></section>
 <section><div class="wrap">
 <div class="center"><h2 class="h2">Popular programs</h2></div>
@@ -815,7 +863,7 @@ return `
 
 /* ---------- router ---------- */
 const app = document.getElementById('app');
-const SITE = 'https://speakwithsufi.com/';
+const cleanPath = () => location.pathname.replace(/\/+$/,'') || '/';
 const titles = {'':'Speak English Without Fear',programs:'Programs',pricing:'1-on-1 & Batches',about:'About Sufi',results:'Results',faq:'FAQ',contact:'Book Free Demo',organisations:'For Organisations'};
 const descs = {
 '':'Live online Spoken English, Interview preparation, Public Speaking and Confidence coaching with Sufi. 1-on-1 and small batches. Hindi + English medium.',
@@ -830,7 +878,7 @@ organisations:'Customised live communication training for companies, colleges an
 const setMeta = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
 
 function route(){
-const parts = location.hash.replace(/^#\/?/,'').split('/').filter((x,i) => i === 0 || x !== '');
+const parts = cleanPath().slice(1).split('/').filter(Boolean);
 const r = parts[0] || '', arg = parts[1];
 let html, title, desc, known = true;
 if (r === 'program' && byS[arg]) { const p = byS[arg]; html = p.org ? orgProgram(p) : program(p); title = p.n; desc = p.short; }
@@ -849,7 +897,12 @@ app.innerHTML = html;
 const full = 'SpeakWithSufi — ' + (title || titles[r] || titles['']);
 document.title = full;
 desc = desc || descs[r] || descs[''];
-const url = SITE + (known && r ? '#/' + parts.filter(Boolean).join('/') : '');
+/* /contact/<slug> only preselects a dropdown, so it points at the real page
+   rather than competing with it as duplicate content. */
+const base = SITE.replace(/\/$/,'');
+let self = cleanPath() === '/' ? '/' : cleanPath();
+if (r === 'contact' && arg) self = (byS[arg] && byS[arg].org) ? '/organisations' : '/contact';
+const url = known ? base + self : SITE;
 setMeta('meta[name="description"]', 'content', desc);
 setMeta('meta[property="og:title"]', 'content', full);
 setMeta('meta[property="og:description"]', 'content', desc);
@@ -906,7 +959,7 @@ chips.querySelectorAll('.chip').forEach(c=>{
   c.classList.toggle('on', on);
   c.setAttribute('aria-pressed', String(on));
 });
-card.innerHTML = `<h3>${a[2]}</h3><p style="color:var(--muted)">${a[3]}</p><p style="font-size:15px;margin-top:4px"><b>Recommended:</b> ${a[4].map(s=>`<a href="#/program/${s}">${byS[s].n}</a>`).join(' + ')}</p><a class="btn btn-ink" href="#/contact/${a[4][0]}" style="align-self:flex-start;margin-top:6px;min-height:44px;padding:11px 20px;font-size:15px">Start with a free demo</a>`;
+card.innerHTML = `<h3>${a[2]}</h3><p style="color:var(--muted)">${a[3]}</p><p style="font-size:15px;margin-top:4px"><b>Recommended:</b> ${a[4].map(s=>`<a href="/program/${s}">${byS[s].n}</a>`).join(' + ')}</p><a class="btn btn-ink" href="/contact/${a[4][0]}" style="align-self:flex-start;margin-top:6px;min-height:44px;padding:11px 20px;font-size:15px">Start with a free demo</a>`;
 };
 chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) show(b.dataset.a); });
 arrows(chips, '.chip', b => show(b.dataset.a));
@@ -1023,8 +1076,8 @@ return msg;
 }
 }
 
-document.getElementById('fprog').innerHTML = P.map(p=>`<li><a href="#/program/${p.s}">${p.n}</a></li>`).join('');
-document.getElementById('forg').innerHTML = O.map(p=>`<li><a href="#/program/${p.s}">${p.n}</a></li>`).join('') + '<li><a href="#/organisations">Request a proposal</a></li>';
+document.getElementById('fprog').innerHTML = P.map(p=>`<li><a href="/program/${p.s}">${p.n}</a></li>`).join('');
+document.getElementById('forg').innerHTML = O.map(p=>`<li><a href="/program/${p.s}">${p.n}</a></li>`).join('') + '<li><a href="/organisations">Request a proposal</a></li>';
 
 /* ---------- mobile menu ---------- */
 const burger = document.getElementById('burger');
@@ -1050,7 +1103,7 @@ closeMenu();
 /* ---------- in-page anchors (move focus, not just scroll) ---------- */
 document.addEventListener('click', e => {
 const l = e.target.closest('a[href^="#"]');
-if (!l || l.getAttribute('href').startsWith('#/')) return;
+if (!l) return;
 const id = l.getAttribute('href').slice(1);
 if (!id) return;
 const el = document.getElementById(id);
@@ -1061,43 +1114,65 @@ if (el.scrollIntoView) el.scrollIntoView({behavior: matchMedia('(prefers-reduced
 el.focus({preventScroll:true});
 });
 
-/* ---------- structured data ---------- */
-(function schema(){
-const ORG = SITE + '#org';
-const strip = t => t.replace(/<[^>]+>/g,'').trim();
-const filled = t => !/\[[^\]]+\]/.test(t);            // skip unanswered [placeholders]
-const node = [
-{ '@type':['EducationalOrganization','LocalBusiness'], '@id':ORG, name:'SpeakWithSufi',
-  alternateName:'Speak With Sufi', url:SITE,
-  description:'Live online coaching in spoken English, interview preparation, public speaking and confidence, by Sufi Rani.',
-  email:'hello@speakwithsufi.com', telephone:'+91-76677-35034',
-  areaServed:{'@type':'Country',name:'India'}, availableLanguage:['en','hi'],
-  founder:{'@type':'Person',name:'Sufi Rani',jobTitle:'English & Communication Coach',url:SITE+'#/about'},
-  sameAs:['https://www.instagram.com/eng_coach_sufi/','https://www.linkedin.com/in/sufi-rani-1343992b3'],
-  contactPoint:{'@type':'ContactPoint',contactType:'admissions',telephone:'+91-76677-35034',email:'hello@speakwithsufi.com',availableLanguage:['en','hi']} },
-{ '@type':'WebSite', '@id':SITE+'#site', url:SITE, name:'SpeakWithSufi', inLanguage:'en-IN', publisher:{'@id':ORG} }
-];
-ALL.forEach(p => node.push({
-'@type':'Course', '@id':SITE+'#/program/'+p.s, url:SITE+'#/program/'+p.s,
-name:p.n, description:p.short, inLanguage:['en','hi'],
-provider:{'@id':ORG}, educationalLevel:p.org ? 'Professional' : 'Beginner to Advanced',
-teaches:(p.out||[]).map(o=>o[0]).filter(filled),
-hasCourseInstance:{'@type':'CourseInstance',courseMode:'Online',
-  courseWorkload:'PT2H', instructor:{'@type':'Person',name:'Sufi Rani'}}
-}));
-const qa = faqs.filter(f => filled(f[1]));
-if (qa.length) node.push({ '@type':'FAQPage', '@id':SITE+'#faq', mainEntity: qa.map(f=>({
-'@type':'Question', name:strip(f[0]),
-acceptedAnswer:{'@type':'Answer',text:strip(f[1])} })) });
+/* Inject the graph only if the page was not prerendered with it already. */
+if (!document.querySelector('script[type="application/ld+json"]')) {
 const el = document.createElement('script');
 el.type = 'application/ld+json';
-el.textContent = JSON.stringify({'@context':'https://schema.org','@graph':node});
+el.textContent = schemaJSON();
 document.head.appendChild(el);
-})();
+}
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.addEventListener('hashchange', route);
+
+/* Links shared before the move to real paths keep working: an old #/foo link becomes /foo, once, on load. */
+if (location.hash.slice(0,2) === '#' + '/') history.replaceState(null, '', location.hash.slice(1) || '/');
+
+/* Client-side navigation for same-origin links. */
+document.addEventListener('click', e => {
+if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+const a = e.target.closest('a[href]');
+if (!a || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-native')) return;
+let u;
+try { u = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+if (u.origin !== location.origin) return;
+if (u.hash && u.pathname === location.pathname) return;        // in-page anchor
+e.preventDefault();
+if (u.pathname === location.pathname) { window.scrollTo(0,0); return; }
+history.pushState(null, '', u.pathname + u.search + u.hash);
 route();
+});
+window.addEventListener('popstate', route);
+route();
+
+/* Service worker: makes repeat visits load from the device instead of the
+   network, and keeps the site usable with no connection. Registered after the
+   page is interactive so it never competes with the first render. Skipped on
+   localhost, where a cache would only hide your own edits. */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+
+/* Analytics. Loaded last so it never delays the page, and skipped entirely
+   when GA_ID is empty or the site is running locally. */
+if (GA_ID && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+const g = document.createElement('script');
+g.async = true;
+g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+document.head.appendChild(g);
+window.dataLayer = window.dataLayer || [];
+window.gtag = function(){ window.dataLayer.push(arguments); };
+gtag('js', new Date());
+gtag('config', GA_ID, { send_page_view: false });
+/* A single-page app changes URL without reloading, so pageviews are sent by hand. */
+const sendView = () => gtag('event', 'page_view', {
+  page_path: location.pathname, page_title: document.title, page_location: location.href });
+sendView();
+let last = location.pathname;
+addEventListener('popstate', () => { if (location.pathname !== last) { last = location.pathname; sendView(); } });
+const push = history.pushState;
+history.pushState = function(){ push.apply(this, arguments);
+  if (location.pathname !== last) { last = location.pathname; sendView(); } };
+}
 </script>
 </body>
 </html>
