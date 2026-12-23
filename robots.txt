@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# AI assistants — allowed, so the site can be cited
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://speakwithsufi.com/sitemap.xml

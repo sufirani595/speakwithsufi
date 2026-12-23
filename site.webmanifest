@@ -1,0 +1,17 @@
+{
+  "name": "SpeakWithSufi",
+  "short_name": "SpeakWithSufi",
+  "description": "Live online Spoken English, interview prep and confidence coaching with Sufi Rani.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#0F4C5C",
+  "lang": "en-IN",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
