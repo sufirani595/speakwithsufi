@@ -347,7 +347,7 @@ const O = [
   who:[['School & college teachers','Make English classes interactive.'],['Soft-skills trainers','Sharpen delivery and methods.'],['Tutors starting out','Build confidence to teach and grow.'],['Institutes','Upskill their teaching team.']],
   topics:[['Practice-first teaching','Get students speaking from minute one.'],['Lesson design','Plan engaging, level-based sessions.'],['Handling shy learners','Create a judgement-free space.'],['Giving feedback','Correct without discouraging.'],['Online class delivery','Engage learners on Zoom and Meet.'],['Your own delivery','Voice, presence and classroom confidence.']],
   formats:[['Workshop','A focused one-day training.','[X] hours'],['Certification program','Multi-week training with practice teaching.','[X] weeks'],['Mentorship','Ongoing 1-on-1 guidance for trainers.','Flexible']],
-  out:[['More engaging classes','Students speak more.'],['Confident delivery','Teach with presence.'],['Ready-to-use methods','Activities and lesson plans.'],['[Certificate]','On completion — confirm with Sufi.']] }
+  out:[['More engaging classes','Students speak more.'],['Confident delivery','Teach with presence.'],['Ready-to-use methods','Activities and lesson plans.'],['Certificate on completion','Issued when you finish the program.']] }
 ];
 const ALL = P.concat(O);
 const byS = Object.fromEntries(ALL.map(p => [p.s, p]));
@@ -373,13 +373,13 @@ const faqs = [
 ['Are classes live or recorded?','All classes are 100% live and online, so you practise speaking in real time with Sufi.'],
 ['I’m a complete beginner. Can I join?','Yes. Classes are in Hindi + English medium, and the free demo places you at the right level.'],
 ['1-on-1 or group — which is right for me?','1-on-1 is fastest for interviews and deep fear. Batches are great value for daily speaking practice. Sufi will suggest one in your demo.'],
-['Which app are classes on?','[Zoom / Google Meet] — you only need a phone or laptop and internet.'],
-['I live outside India. Can I join?','Yes — classes are online, so you can join from anywhere. [Timings for other time zones.]'],
+['Which app are classes on?','Zoom or Google Meet — Sufi picks whichever suits your class and sends you the link before it starts. You only need a phone or laptop and internet, and she will walk you through joining the first time.'],
+['I live outside India. Can I join?','Yes — classes are online, so you can join from anywhere. Sufi teaches Mon–Fri, 7 AM – 10 PM IST, which suits the Gulf well: an evening slot in India is late afternoon or early evening in the UAE, Saudi Arabia and Qatar. Message Sufi with your city and she will find a slot that works for you.'],
 ['What are the fees and timings?','Fees depend on the program you pick and whether you choose 1-on-1 or a batch, so Sufi agrees them with you on your free demo call — batches cost less than 1-on-1, and there is no joining fee. Morning and evening slots are available.'],
 ['Do you train companies and colleges?','Yes — Sufi runs customised corporate training, campus placement workshops and train-the-trainer programs. <a href="#/organisations">Request a proposal</a>.'],
 ['What age are the kids & teens classes for?','[Ages 8–17 — confirm with Sufi], grouped by age and level.'],
-['Will I get a certificate?','[Yes / No — confirm with Sufi.]'],
-['What if I miss a class?','[Make-up class / recording policy — confirm with Sufi.]']
+['Will I get a certificate?','Yes — you get a course completion certificate when you finish your program, which you can add to your LinkedIn profile or your CV.'],
+['What if I miss a class?','You can reschedule up to 3 sessions during your program. Just message Sufi on WhatsApp as early as you can and she will fit them back into your plan.']
 ];
 const faqHTML = list => list.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 const quotes = [['[Placed at Company]'],['[Homemaker, City]'],['[Working professional]'],['[College student]'],['[Govt-exam aspirant]'],['[Business owner]']];
@@ -664,7 +664,7 @@ return `
 <p><span style="color:var(--lav)">WhatsApp / Call:</span> <a href="https://wa.me/917667735034" target="_blank" rel="noopener" style="color:var(--acc-t);font-weight:600">+91 76677 35034</a></p>
 <p><span style="color:var(--lav)">Instagram:</span> <a href="https://www.instagram.com/eng_coach_sufi/" target="_blank" rel="noopener" style="color:var(--acc-t);font-weight:600">@eng_coach_sufi</a></p>
 <p><span style="color:var(--lav)">Email:</span> <a href="mailto:hello@speakwithsufi.com" style="color:var(--acc-t);font-weight:600">hello@speakwithsufi.com</a></p>
-<p><span style="color:var(--lav)">Class hours:</span> [Mon–Sat, 7 AM – 10 PM]</p>
+<p><span style="color:var(--lav)">Class hours:</span> Mon–Fri, 7 AM – 10 PM<br><span style="color:var(--lav);font-size:14px">Your slot depends on the batch you choose.</span></p>
 </div>
 </div>
 <form class="book" id="book">
